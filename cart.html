@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cart - CCS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<h1>ตะกร้าสินค้า</h1>
+
+<div id="cart-items"></div>
+<h3>รวมทั้งหมด: <span id="total">0</span> บาท</h3>
+
+<h2>ข้อมูลลูกค้า</h2>
+<input id="name" placeholder="ชื่อ">
+<input id="address" placeholder="ที่อยู่">
+
+<h3>ชำระเงิน</h3>
+<img src="images/qr.png" width="200">
+<input type="file" id="slip">
+
+<button onclick="checkout()">สั่งซื้อ</button>
+
+<script src="js/cart.js"></script>
+</body>
+</html>

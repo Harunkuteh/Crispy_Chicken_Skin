@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Products - CCS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<h1>Products</h1>
+
+<div class="product-card">
+  <img src="images/product1.png">
+  <h3>หนังไก่กรอบ Original</h3>
+  <p>ราคา: 59 บาท</p>
+
+  <label>ผงรสชาติ:</label>
+  <select id="flavor">
+    <option>Original</option>
+    <option>BBQ</option>
+    <option>Spicy</option>
+  </select>
+
+  <label>จำนวน:</label>
+  <input type="number" id="qty" value="1" min="1">
+
+  <button onclick="addToCart()">เพิ่มตะกร้า</button>
+</div>
+
+<script src="js/cart.js"></script>
+</body>
+</html>
