@@ -1,31 +1,145 @@
 <!DOCTYPE html>
-<html>
+<html lang="th">
 <head>
-  <title>Products - CCS</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<title>Products | CCS</title>
+<style>
+body{
+  font-family:Arial;
+  background:#111;
+  color:#fff;
+  margin:0
+}
+header{
+  background:#000;
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#fff;
+  text-decoration:none;
+}
+nav a{
+  color:#fff;
+  margin:10px;
+  text-decoration:none
+}
+
+/* ===== PRODUCT GRID ===== */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+  padding:40px;
+}
+
+.card{
+  background:#1a1a1a;
+  border:1px solid #333;
+  border-radius:12px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 0 10px rgba(0,0,0,0.6);
+}
+
+.card img{
+  width:100%;
+  max-width:400px;
+  height:auto;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+
+.card h3{
+  margin:15px 0 10px;
+}
+
+.card input{
+  width:60px;
+  padding:5px;
+  margin-top:10px;
+}
+
+.card button{
+  margin-top:10px;
+  padding:10px 20px;
+  background:#ff9800;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.card button:hover{
+  background:#ffa726;
+}
+</style>
 </head>
 <body>
 
-<h1>Products</h1>
+<header>
+  <a href="index.html" class="logo">
+    <img src="assets/logo.png" width="60">
+    <span>Crispy Chicken Skin</span>
+  </a>
 
-<div class="product-card">
-  <img src="images/product1.png">
-  <h3>หนังไก่กรอบ Original</h3>
-  <p>ราคา: 59 บาท</p>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+  </nav>
+</header>
 
-  <label>ผงรสชาติ:</label>
-  <select id="flavor">
-    <option>Original</option>
-    <option>BBQ</option>
-    <option>Spicy</option>
-  </select>
+<section class="products">
 
-  <label>จำนวน:</label>
-  <input type="number" id="qty" value="1" min="1">
+  <!-- PRODUCT 1 -->
+  <div class="card">
+    <img src="Images/หนังไก่.jpg">
+    <h3>หนังไก่กรอบ Original</h3>
+    <p>ราคา: 50 บาท</p>
+    <p>รสดั้งเดิม</p>
+    <input type="number" value="1" min="1">
+    <br>
+    <button onclick="addCart('Original',50)">เพิ่มตะกร้า</button>
+  </div>
 
-  <button onclick="addToCart()">เพิ่มตะกร้า</button>
-</div>
+  <!-- PRODUCT 2 -->
+  <div class="card">
+    <img src="Images/หนังไก่.jpg">
+    <h3>หนังไก่กรอบ BBQ</h3>
+    <p>ราคา: 55 บาท</p>
+    <p>รสบาร์บีคิว</p>
+    <input type="number" value="1" min="1">
+    <br>
+    <button onclick="addCart('BBQ',55)">เพิ่มตะกร้า</button>
+  </div>
 
-<script src="js/cart.js"></script>
+  <!-- PRODUCT 3 -->
+  <div class="card">
+    <img src="Images/หนังไก่.jpg">
+    <h3>หนังไก่กรอบ Spicy</h3>
+    <p>ราคา: 55 บาท</p>
+    <p>รสเผ็ด</p>
+    <input type="number" value="1" min="1">
+    <br>
+    <button onclick="addCart('Spicy',55)">เพิ่มตะกร้า</button>
+  </div>
+
+</section>
+
+<script>
+function addCart(name,price){
+  let cart={name:name,price:price};
+  localStorage.setItem('cart',JSON.stringify(cart));
+  alert('เพิ่ม '+name+' ลงตะกร้าแล้ว');
+}
+</script>
+
 </body>
 </html>

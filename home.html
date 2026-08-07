@@ -1,16 +1,113 @@
 <!DOCTYPE html>
-<html>
+<html lang="th">
 <head>
-  <title>Home - CCS</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<title>Home | CCS</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:Arial, sans-serif;
+  background:#111;
+  color:#fff;
+}
+
+/* ===== HEADER ===== */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 60px;
+  background:#000;
+  border-bottom:1px solid #1f1f1f;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:#fff;
+  font-size:20px;
+  font-weight:bold;
+}
+
+.logo:hover{
+  opacity:0.85;
+}
+
+nav{
+  display:flex;
+  gap:20px;
+}
+
+nav a{
+  color:#fff;
+  text-decoration:none;
+  font-size:16px;
+  position:relative;
+}
+
+nav a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:#ffb300;
+  transition:.3s;
+}
+
+nav a:hover::after{
+  width:100%;
+}
+
+/* ===== CONTENT ===== */
+section{
+  padding:60px;
+}
+
+section h2{
+  color:#ffb300;
+  font-size:32px;
+  margin-bottom:20px;
+}
+
+section p{
+  font-size:18px;
+  max-width:600px;
+  line-height:1.6;
+}
+</style>
 </head>
+
 <body>
 
-<h1 class="center">CCS - Crispy Chicken Skin</h1>
-<p class="center">
-  ร้านหนังไก่กรอบคุณภาพ กรอบจริง เขย่าโลก  
-  ผลิตสดใหม่ทุกวัน พร้อมผงรสชาติสูตรเฉพาะ
-</p>
+<header>
+  <!-- โลโก้กดกลับหน้า Landing Page -->
+  <a href="index.html" class="logo">
+    <img src="assets/logo.png" width="60" alt="">
+    <span>CCS Crispy Chicken Skin</span>
+  </a>
+
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+  </nav>
+</header>
+
+<section>
+  <h2>แนะนำร้าน</h2>
+  <p>
+    CCS คือร้านหนังไก่กรอบคุณภาพ กรอบจริง เขย่าโลก!
+    เราคัดสรรวัตถุดิบและพัฒนาสูตรเฉพาะ เพื่อให้ได้รสชาติที่กรอบ
+    อร่อย และแตกต่างไม่เหมือนใคร
+  </p>
+</section>
 
 </body>
 </html>

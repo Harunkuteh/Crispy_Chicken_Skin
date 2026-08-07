@@ -1,26 +1,221 @@
 <!DOCTYPE html>
-<html>
+<html lang="th">
 <head>
-  <title>Cart - CCS</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<title>Cart | CCS</title>
+
+<style>
+body{
+  font-family:Arial, sans-serif;
+  background:#111;
+  color:#fff;
+  margin:0;
+  padding:0;
+}
+
+/* ===== Header ===== */
+header{
+  background:#000;
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#fff;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+nav a{
+  color:#fff;
+  margin-left:15px;
+  text-decoration:none;
+}
+
+nav a:hover{
+  color:#ffb300;
+}
+
+/* ===== Layout ===== */
+.container{
+  max-width:900px;
+  margin:40px auto;
+  padding:20px;
+}
+
+.card{
+  background:#1c1c1c;
+  border-radius:15px;
+  padding:25px;
+  margin-bottom:30px;
+  box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+.card h2{
+  margin-top:0;
+  color:#ffb300;
+}
+
+/* ===== Cart Item ===== */
+.cart-item{
+  font-size:18px;
+  padding:15px;
+  border:1px solid #333;
+  border-radius:10px;
+  margin-bottom:20px;
+}
+
+/* ===== Form ===== */
+label{
+  display:block;
+  margin-top:15px;
+}
+
+input, textarea{
+  width:100%;
+  margin-top:5px;
+  padding:12px;
+  border-radius:8px;
+  border:none;
+  outline:none;
+}
+
+textarea{
+  resize:none;
+  height:80px;
+}
+
+/* ===== Payment ===== */
+.qr{
+  text-align:center;
+  margin:20px 0;
+}
+
+.qr img{
+  width:200px;
+  border-radius:10px;
+  background:#fff;
+  padding:10px;
+}
+
+/* ===== Buttons ===== */
+.actions{
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+button{
+  padding:15px 30px;
+  font-size:16px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.order-btn{
+  background:#ffb300;
+  color:#000;
+  font-weight:bold;
+}
+
+.back-btn{
+  background:#333;
+  color:#fff;
+}
+
+button:hover{
+  opacity:0.9;
+}
+</style>
 </head>
+
 <body>
 
-<h1>ตะกร้าสินค้า</h1>
+<header>
+  <a href="index.html" class="logo">
+    <img src="assets/logo.png" width="50">
+    Crispy Chicken Skin
+  </a>
 
-<div id="cart-items"></div>
-<h3>รวมทั้งหมด: <span id="total">0</span> บาท</h3>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+  </nav>
+</header>
 
-<h2>ข้อมูลลูกค้า</h2>
-<input id="name" placeholder="ชื่อ">
-<input id="address" placeholder="ที่อยู่">
+<div class="container">
 
-<h3>ชำระเงิน</h3>
-<img src="images/qr.png" width="200">
-<input type="file" id="slip">
+  <!-- Cart -->
+  <div class="card">
+    <h2>🛒 ตะกร้าสินค้า</h2>
+    <div id="cart" class="cart-item"></div>
+  </div>
 
-<button onclick="checkout()">สั่งซื้อ</button>
+  <!-- Customer Info -->
+  <div class="card">
+    <h2>📦 ข้อมูลจัดส่ง</h2>
 
-<script src="js/cart.js"></script>
+    <label>ชื่อผู้สั่ง</label>
+    <input id="name" placeholder="กรอกชื่อของคุณ">
+
+    <label>ที่อยู่จัดส่ง</label>
+    <textarea id="address" placeholder="กรอกที่อยู่"></textarea>
+  </div>
+
+  <!-- Payment -->
+  <div class="card">
+    <h2>💳 ชำระเงิน</h2>
+
+    <p>โอนเงินผ่าน QR Code</p>
+    <div class="qr">
+      <img src="assets/qr.png" alt="QR Payment">
+    </div>
+
+    <label>แนบสลิปการโอน</label>
+    <input type="file">
+  </div>
+
+  <!-- Buttons -->
+  <div class="actions">
+    <button class="order-btn" onclick="sendOrder()">สั่งซื้อ</button>
+    <button class="back-btn" onclick="location.href='index.html'">← กลับหน้าแรก</button>
+  </div>
+
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem('cart'));
+
+if(cart){
+  document.getElementById('cart').innerHTML =
+    `${cart.name} × ${cart.qty} = <b>${cart.price * cart.qty}</b> บาท`;
+}else{
+  document.getElementById('cart').innerHTML = "ยังไม่มีสินค้าในตะกร้า";
+}
+
+function sendOrder(){
+  let msg =
+    `📦 Order ใหม่%0A`+
+    `ชื่อ: ${name.value}%0A`+
+    `ที่อยู่: ${address.value}%0A`+
+    `สินค้า: ${cart.name} x ${cart.qty}%0A`+
+    `รวม: ${cart.price * cart.qty} บาท`;
+
+  let token = "YOUR_BOT_TOKEN";
+  let chat  = "YOUR_CHAT_ID";
+
+  fetch(`https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat}&text=${msg}`);
+  window.location = "thankyou.html";
+}
+</script>
+
 </body>
 </html>
