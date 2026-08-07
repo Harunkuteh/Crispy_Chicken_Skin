@@ -5,40 +5,104 @@
 <title>Cart | CCS</title>
 
 <style>
-body{
-  font-family:Arial, sans-serif;
-  background:#111;
-  color:#fff;
+/* ===== RESET ===== */
+*{
   margin:0;
   padding:0;
+  box-sizing:border-box;
 }
 
-/* ===== Header ===== */
+/* ===== BODY ===== */
+body{
+  font-family: "Segoe UI", Arial, sans-serif;
+  background:#0b0b0b;
+  color:#fff;
+}
+
+/* ===== HEADER ===== */
 header{
-  background:#000;
-  padding:20px;
   display:flex;
   justify-content:space-between;
   align-items:center;
+  padding:20px 60px;
+  background:#000;
+  border-bottom:1px solid #222;
 }
 
 .logo{
   display:flex;
   align-items:center;
-  gap:10px;
-  color:#fff;
+  gap:12px;
   text-decoration:none;
-  font-weight:bold;
+  color:#fff;
+  font-size:20px;
+  font-weight:700;
+  
+}
+
+.logo:hover{
+  opacity:0.85;
+}
+
+nav{
+  display:flex;
+  gap:20px;
 }
 
 nav a{
   color:#fff;
-  margin-left:15px;
   text-decoration:none;
+  font-size:16px;
+  position:relative;
+  font-weight:700; /* ตัวหนา */
 }
 
-nav a:hover{
+
+nav a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:#ffb300;
+  transition:.3s;
+}
+
+nav a:hover::after{
+  width:100%;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== CONTENT ===== */
+section{
+  padding:60px;
+}
+
+section h2{
   color:#ffb300;
+  font-size:32px;
+  margin-bottom:20px;
+}
+
+section p{
+  font-size:18px;
+  max-width:600px;
+  line-height:1.6;
 }
 
 /* ===== Layout ===== */
@@ -132,23 +196,54 @@ button{
 button:hover{
   opacity:0.9;
 }
+.cart-icon{
+    position:relative;
+    display:inline-block;
+    text-decoration:none;
+    
+    color:white;
+}
+
+#cart-count{
+    position:absolute;
+    top:-8px;
+    right:-10px;
+    width:20px;
+    height:20px;
+    background:red;
+    color:white;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:12px;
+    font-weight:bold;
+}
+
+#cart-count:empty{
+    display:none;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <a href="index.html" class="logo">
-    <img src="assets/logo.png" width="50">
-    Crispy Chicken Skin
+ <a href="index.html" class="logo">
+    <img src="assets/logo.png" alt="">
+    CCS Crispy Chicken Skin
   </a>
 
-  <nav>
+<nav>
     <a href="home.html">Home</a>
     <a href="about.html">About</a>
     <a href="products.html">Products</a>
-    <a href="cart.html">Cart</a>
-  </nav>
+
+    <a href="cart.html" class="cart-icon">
+        🛒
+        <span id="cart-count">0</span>
+    </a>
+</nav>
 </header>
 
 <div class="container">
@@ -215,7 +310,16 @@ function sendOrder(){
   fetch(`https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat}&text=${msg}`);
   window.location = "thankyou.html";
 }
+
+let count = localStorage.getItem("cartCount") || 0;
+
+if(count == 0){
+    document.getElementById("cart-count").innerHTML = "";
+}else{
+    document.getElementById("cart-count").innerHTML = count;
+}
 </script>
+
 
 </body>
 </html>

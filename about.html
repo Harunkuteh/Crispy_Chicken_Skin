@@ -7,9 +7,17 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* ===== BODY ===== */
 body{
-  font-family:Arial, sans-serif;
-  background:#111;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background:#0b0b0b;
   color:#fff;
 }
 
@@ -20,7 +28,7 @@ header{
   align-items:center;
   padding:20px 60px;
   background:#000;
-  border-bottom:1px solid #1f1f1f;
+  border-bottom:1px solid #222;
 }
 
 .logo{
@@ -30,7 +38,8 @@ header{
   text-decoration:none;
   color:#fff;
   font-size:20px;
-  font-weight:bold;
+  font-weight:700;
+
 }
 
 .logo:hover{
@@ -47,7 +56,9 @@ nav a{
   text-decoration:none;
   font-size:16px;
   position:relative;
+  font-weight:700; /* ตัวหนา */
 }
+
 
 nav a::after{
   content:'';
@@ -64,6 +75,23 @@ nav a:hover::after{
   width:100%;
 }
 
+
+/* ===== CONTENT ===== */
+section{
+  padding:60px;
+}
+
+section h2{
+  color:#ffb300;
+  font-size:32px;
+  margin-bottom:20px;
+}
+
+section p{
+  font-size:18px;
+  max-width:600px;
+  line-height:1.6;
+}
 /* ===== CONTENT ===== */
 section{
   padding:60px;
@@ -86,17 +114,19 @@ section p{
 <body>
 
 <header>
-  <!-- โลโก้กดกลับหน้า Landing Page -->
   <a href="index.html" class="logo">
-    <img src="assets/logo.png" width="60" alt="">
-    <span>CCS Crispy Chicken Skin</span>
+    <img src="assets/logo.png" alt="">
+    CCS Crispy Chicken Skin
   </a>
 
   <nav>
     <a href="home.html">Home</a>
     <a href="about.html">About</a>
     <a href="products.html">Products</a>
-    <a href="cart.html">Cart</a>
+    <a href="cart.html" class="cart-icon">
+    🛒
+    <span id="cart-count">0</span>
+</a>
   </nav>
 </header>
 
