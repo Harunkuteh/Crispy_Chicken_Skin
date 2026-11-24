@@ -1,10 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Products | CCS</title>
 <script src="cart.js"></script>
 <style>
+
 /* ===== RESET ===== */
 *{
   margin:0;
@@ -14,20 +17,28 @@
 
 /* ===== BODY ===== */
 body{
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family:"Segoe UI",Arial,sans-serif;
   background:#0b0b0b;
   color:#fff;
 }
 
-/* ===== HEADER ===== */
+
+/* ================================
+   HEADER
+================================ */
+
 header{
+  height:90px;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:20px 60px;
+  padding:0 60px;
   background:#000;
   border-bottom:1px solid #222;
 }
+
+
+/* ===== LOGO ===== */
 
 .logo{
   display:flex;
@@ -37,32 +48,40 @@ header{
   color:#fff;
   font-size:20px;
   font-weight:700;
-  
+}
+
+.logo img{
+  width:60px;
+  height:60px;
+  object-fit:contain;
 }
 
 .logo:hover{
-  opacity:0.85;
+  opacity:.85;
 }
+
+
+/* ===== NAV ===== */
 
 nav{
   display:flex;
-  gap:20px;
+  align-items:center;
+  gap:28px;
 }
 
 nav a{
   color:#fff;
   text-decoration:none;
   font-size:16px;
+  font-weight:700;
   position:relative;
-  font-weight:700; /* ตัวหนา */
 }
 
-
 nav a::after{
-  content:'';
+  content:"";
   position:absolute;
   left:0;
-  bottom:-6px;
+  bottom:-7px;
   width:0;
   height:2px;
   background:#ffb300;
@@ -74,158 +93,584 @@ nav a:hover::after{
 }
 
 
-/* ===== PRODUCT GRID ===== */
-.products{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:30px;
-  padding:40px;
+/* ================================
+   CART
+================================ */
+
+.cart-icon{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:22px;
 }
+
+#cart-count{
+  position:absolute;
+  top:-10px;
+  right:-13px;
+
+  width:20px;
+  height:20px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background:#ff3333;
+  color:#fff;
+
+  border-radius:50%;
+
+  font-size:11px;
+  font-weight:700;
+
+  border:2px solid #000;
+}
+
+
+/* ================================
+   PRODUCTS HEADER
+================================ */
+
+.products-header{
+  text-align:center;
+  padding:55px 20px 25px;
+}
+
+.products-header h1{
+  font-size:40px;
+  color:#ffb300;
+  margin-bottom:10px;
+}
+
+.products-header p{
+  color:#aaa;
+  font-size:17px;
+}
+
+
+/* ================================
+   PRODUCT GRID
+================================ */
+
+.products{
+  max-width:1200px;
+  margin:0 auto;
+  padding:30px 30px 80px;
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap:30px;
+}
+
+
+/* ================================
+   PRODUCT CARD
+================================ */
 
 .card{
-  background:#1a1a1a;
-  border:1px solid #333;
-  border-radius:12px;
+  background:#161616;
+
+  border:1px solid #2c2c2c;
+
+  border-radius:16px;
+
   padding:20px;
+
   text-align:center;
-  box-shadow:0 0 10px rgba(0,0,0,0.6);
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.35);
+
+  transition:
+    transform .3s,
+    border-color .3s,
+    box-shadow .3s;
 }
 
-.card img{
-  width:100%;
-  max-width:400px;
-  height:auto;
-  border-radius:12px;
-  margin-bottom:15px;
+.card:hover{
+  transform:translateY(-8px);
+
+  border-color:#ffb300;
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,.6);
 }
+
+
+/* ================================
+   PRODUCT IMAGE
+================================ */
+
+.product-image{
+  width:100%;
+  height:240px;
+
+  overflow:hidden;
+
+  border-radius:12px;
+
+  background:#222;
+
+  margin-bottom:20px;
+}
+
+.product-image img{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+  transition:transform .4s;
+}
+
+.card:hover .product-image img{
+  transform:scale(1.06);
+}
+
+
+/* ================================
+   PRODUCT NAME
+================================ */
 
 .card h3{
-  margin:15px 0 10px;
+  font-size:21px;
+  margin-bottom:10px;
 }
 
-.card input{
-  width:60px;
-  padding:5px;
-  margin-top:10px;
+
+/* ================================
+   PRICE
+================================ */
+
+.price{
+  color:#ffb300;
+
+  font-size:22px;
+
+  font-weight:700;
+
+  margin-bottom:7px;
 }
 
-.card button{
-  margin-top:10px;
-  padding:10px 20px;
-  background:#ff9800;
+
+/* ================================
+   DESCRIPTION
+================================ */
+
+.description{
+  color:#aaa;
+
+  font-size:15px;
+
+  margin-bottom:18px;
+}
+
+
+/* ================================
+   QUANTITY
+================================ */
+
+.quantity-label{
+  display:block;
+
+  color:#ccc;
+
+  font-size:14px;
+
+  margin-bottom:6px;
+}
+
+.qty{
+  width:75px;
+
+  padding:9px;
+
+  background:#0d0d0d;
+
+  color:#fff;
+
+  border:1px solid #444;
+
+  border-radius:7px;
+
+  text-align:center;
+
+  font-size:15px;
+}
+
+.qty:focus{
+  outline:none;
+
+  border-color:#ffb300;
+}
+
+
+/* ================================
+   BUTTON
+================================ */
+
+.add-btn{
+  width:100%;
+
+  margin-top:15px;
+
+  padding:13px;
+
+  background:#ffb300;
+
+  color:#000;
+
   border:none;
-  border-radius:6px;
+
+  border-radius:8px;
+
+  font-size:15px;
+
+  font-weight:700;
+
   cursor:pointer;
-  font-weight:bold;
+
+  transition:.3s;
 }
 
-.card button:hover{
-  background:#ffa726;
+.add-btn:hover{
+  background:#ffc233;
+
+  transform:scale(1.02);
 }
+
+
+/* ================================
+   FOOTER
+================================ */
+
+footer{
+  text-align:center;
+
+  padding:25px;
+
+  background:#000;
+
+  border-top:1px solid #222;
+
+  color:#777;
+
+  font-size:14px;
+}
+
+
+/* ================================
+   TABLET
+================================ */
+
+@media(max-width:900px){
+
+  .products{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media(max-width:600px){
+
+  header{
+    height:auto;
+
+    padding:15px 20px;
+
+    flex-direction:column;
+
+    gap:15px;
+  }
+
+  .logo{
+    font-size:17px;
+  }
+
+  .logo img{
+    width:45px;
+    height:45px;
+  }
+
+  nav{
+    gap:16px;
+  }
+
+  nav a{
+    font-size:14px;
+  }
+
+  .products-header{
+    padding-top:40px;
+  }
+
+  .products-header h1{
+    font-size:32px;
+  }
+
+  .products{
+    grid-template-columns:1fr;
+
+    padding:20px 20px 60px;
+  }
+
+}
+
 </style>
 </head>
+
+
 <body>
 
+
+<!-- ================================
+     HEADER
+================================ -->
+
 <header>
+
   <a href="index.html" class="logo">
-    <img src="assets/logo.png" alt="">
-    CCS Crispy Chicken Skin
+
+    <img
+      src="assets/logo.png"
+      alt="CCS Logo"
+    >
+
+    <span>
+      CCS Crispy Chicken Skin
+    </span>
+
   </a>
 
+
   <nav>
-    <a href="home.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="products.html">Products</a>
+
+    <a href="home.html">
+      Home
+    </a>
+
+    <a href="about.html">
+      About
+    </a>
+
+    <a href="products.html">
+      Products
+    </a>
+
     <a href="cart.html" class="cart-icon">
-    🛒
-    <span id="cart-count">0</span>
-</a>
+
+      🛒
+
+      <span id="cart-count">
+        0
+      </span>
+
+    </a>
+
   </nav>
+
 </header>
 
-<section class="products">
-
-<!-- PRODUCT 1 -->
-<div class="card">
-  <img src="Images/หนังไก่.jpg" alt="หนังไก่กรอบ Original">
-  <h3>หนังไก่กรอบ Original</h3>
-  <p>ราคา: 50 บาท</p>
-  <p>รสดั้งเดิม</p>
-
-  <input
-    type="number"
-    class="qty"
-    value="1"
-    min="1"
-  >
-
-  <br>
-
-  <button onclick="addCart('Original',50,this)">
-    เพิ่มตะกร้า
-  </button>
-
-</div>
-```
-
-  <!-- PRODUCT 2 -->
-  <div class="card">
-    <img src="Images/หนังไก่.jpg">
-    <h3>หนังไก่กรอบ BBQ</h3>
-    <p>ราคา: 55 บาท</p>
-    <p>รสบาร์บีคิว</p>
-
-    <input
-    type="number"
-    class="qty"ี
-    value="1"
-    min="1"
-  >
-
-    <br>
-    <button onclick="addCart('BBQ',55)">เพิ่มตะกร้า</button>
-  </div>
-
-  <!-- PRODUCT 3 -->
-  <div class="card">
-    <img src="Images/หนังไก่.jpg">
-    <h3>หนังไก่กรอบ Spicy</h3>
-    <p>ราคา: 55 บาท</p>
-    <p>รสเผ็ด</p>
 
 
-    <input
-    type="number"
-    class="qty"
-    value="1"
-    min="1"
-  >
+<!-- ================================
+     TITLE
+================================ -->
 
-    <br>
-    <button onclick="addCart('Spicy',55)">เพิ่มตะกร้า</button>
-  </div>
+<section class="products-header">
+
+  <h1>
+    Our Products
+  </h1>
+
+  <p>
+    หนังไก่กรอบ CCS อร่อย กรอบเต็มคำ
+  </p>
 
 </section>
 
-<script>
-function addCart(name,price){
 
-    let cart={
-        name:name,
-        price:price
-    };
 
-    localStorage.setItem('cart',JSON.stringify(cart));
+<!-- ================================
+     PRODUCTS
+================================ -->
 
-    let count = Number(localStorage.getItem("cartCount")) || 0;
+<section class="products">
 
-    count++;
 
-    localStorage.setItem("cartCount",count);
+  <!-- PRODUCT 1 -->
 
-    alert("เพิ่มสินค้าลงตะกร้าแล้ว");
-}
-</script>
+  <div class="card">
+
+    <div class="product-image">
+
+      <img
+        src="Images/หนังไก่.jpg"
+        alt="หนังไก่กรอบ Original"
+      >
+
+    </div>
+
+    <h3>
+      หนังไก่กรอบ Original
+    </h3>
+
+    <p class="price">
+      50 บาท
+    </p>
+
+    <p class="description">
+      รสดั้งเดิม กรอบ หอม อร่อย
+      กินได้ทุกเวลา
+    </p>
+
+    <label class="quantity-label">
+      จำนวน
+    </label>
+
+    <input
+      type="number"
+      class="qty"
+      value="1"
+      min="1"
+    >
+
+    <button
+      class="add-btn"
+      onclick="addCart('Original',50,this)"
+    >
+      🛒 เพิ่มลงตะกร้า
+    </button>
+
+  </div>
+
+
+
+  <!-- PRODUCT 2 -->
+
+  <div class="card">
+
+    <div class="product-image">
+
+      <img
+        src="Images/หนังไก่.jpg"
+        alt="หนังไก่กรอบ BBQ"
+      >
+
+    </div>
+
+    <h3>
+      หนังไก่กรอบ BBQ
+    </h3>
+
+    <p class="price">
+      55 บาท
+    </p>
+
+    <p class="description">
+      รสบาร์บีคิว หอมเข้มข้น
+      รสชาติกลมกล่อม
+    </p>
+
+    <label class="quantity-label">
+      จำนวน
+    </label>
+
+    <input
+      type="number"
+      class="qty"
+      value="1"
+      min="1"
+    >
+
+    <button
+      class="add-btn"
+      onclick="addCart('BBQ',55,this)"
+    >
+      🛒 เพิ่มลงตะกร้า
+    </button>
+
+  </div>
+
+
+
+  <!-- PRODUCT 3 -->
+
+  <div class="card">
+
+    <div class="product-image">
+
+      <img
+        src="Images/หนังไก่.jpg"
+        alt="หนังไก่กรอบ Spicy"
+      >
+
+    </div>
+
+    <h3>
+      หนังไก่กรอบ Spicy
+    </h3>
+
+    <p class="price">
+      55 บาท
+    </p>
+
+    <p class="description">
+      รสเผ็ดจัดจ้าน
+      สำหรับคนชอบความแซ่บ
+    </p>
+
+    <label class="quantity-label">
+      จำนวน
+    </label>
+
+    <input
+      type="number"
+      class="qty"
+      value="1"
+      min="1"
+    >
+
+    <button
+      class="add-btn"
+      onclick="addCart('Spicy',55,this)"
+    >
+      🛒 เพิ่มลงตะกร้า
+    </button>
+
+  </div>
+
+
+</section>
+
+
+
+<!-- ================================
+     FOOTER
+================================ -->
+
+<footer>
+  © 2026 CCS Crispy Chicken Skin
+</footer>
+
+
+
+<!-- ================================
+     CART JS
+================================ -->
+
+<script src="cart.js"></script>
 
 </body>
 </html>

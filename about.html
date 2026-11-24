@@ -1,11 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About | CCS</title>
 <script src="cart.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
 
 /* ===== RESET ===== */
 *{
@@ -14,60 +15,98 @@
   box-sizing:border-box;
 }
 
+
 /* ===== BODY ===== */
 body{
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family:"Segoe UI",Arial,sans-serif;
   background:#0b0b0b;
   color:#fff;
 }
 
-/* ===== HEADER ===== */
+
+/* ================================
+   HEADER
+================================ */
+
 header{
+  height:90px;
+
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:20px 60px;
+
+  padding:0 60px;
+
   background:#000;
+
   border-bottom:1px solid #222;
 }
+
+
+/* ===== LOGO ===== */
 
 .logo{
   display:flex;
   align-items:center;
-  gap:12px;
-  text-decoration:none;
-  color:#fff;
-  font-size:20px;
-  font-weight:700;
 
+  gap:12px;
+
+  color:#fff;
+
+  text-decoration:none;
+
+  font-size:20px;
+
+  font-weight:700;
+}
+
+.logo img{
+  width:60px;
+  height:60px;
+
+  object-fit:contain;
 }
 
 .logo:hover{
-  opacity:0.85;
+  opacity:.85;
 }
+
+
+/* ================================
+   NAV
+================================ */
 
 nav{
   display:flex;
-  gap:20px;
+  align-items:center;
+  gap:28px;
 }
 
 nav a{
-  color:#fff;
-  text-decoration:none;
-  font-size:16px;
   position:relative;
-  font-weight:700; /* ตัวหนา */
+
+  color:#fff;
+
+  text-decoration:none;
+
+  font-size:16px;
+
+  font-weight:700;
 }
 
-
 nav a::after{
-  content:'';
+  content:"";
+
   position:absolute;
+
   left:0;
-  bottom:-6px;
+  bottom:-7px;
+
   width:0;
   height:2px;
+
   background:#ffb300;
+
   transition:.3s;
 }
 
@@ -76,69 +115,634 @@ nav a:hover::after{
 }
 
 
-/* ===== CONTENT ===== */
-section{
-  padding:60px;
+/* ================================
+   CART
+================================ */
+
+.cart-icon{
+  position:relative;
+
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+
+  color:#fff;
+
+  font-size:22px;
 }
 
-section h2{
+#cart-count{
+  position:absolute;
+
+  top:-10px;
+  right:-13px;
+
+  width:20px;
+  height:20px;
+
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+
+  background:#ff3333;
+
+  color:#fff;
+
+  border-radius:50%;
+
+  font-size:11px;
+
+  font-weight:700;
+
+  line-height:1;
+
+  border:2px solid #000;
+}
+
+
+/* ================================
+   ABOUT HERO
+================================ */
+
+.about-hero{
+  padding:80px 20px 60px;
+
+  text-align:center;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #242424 0%,
+      #0b0b0b 65%,
+      #000 100%
+    );
+}
+
+.about-hero h1{
+  font-size:48px;
+
   color:#ffb300;
-  font-size:32px;
-  margin-bottom:20px;
+
+  margin-bottom:15px;
 }
 
-section p{
+.about-hero p{
+  color:#aaa;
+
   font-size:18px;
-  max-width:600px;
-  line-height:1.6;
-}
-/* ===== CONTENT ===== */
-section{
-  padding:60px;
-  max-width:900px;
-}
 
-section h2{
-  color:#ffb300;
-  font-size:32px;
-  margin-bottom:20px;
-}
-
-section p{
-  font-size:18px;
   line-height:1.7;
+
+  max-width:650px;
+
+  margin:auto;
 }
+
+
+/* ================================
+   ABOUT CONTENT
+================================ */
+
+.about-content{
+  max-width:1100px;
+
+  margin:0 auto;
+
+  padding:70px 30px;
+}
+
+
+/* ================================
+   STORY
+================================ */
+
+.story{
+  display:grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap:50px;
+
+  align-items:center;
+
+  margin-bottom:70px;
+}
+
+
+/* ===== STORY IMAGE ===== */
+
+.story-image{
+  width:100%;
+
+  height:350px;
+
+  overflow:hidden;
+
+  border-radius:16px;
+
+  background:#181818;
+
+  border:1px solid #333;
+}
+
+.story-image img{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+}
+
+
+/* ===== STORY TEXT ===== */
+
+.story-text h2{
+  color:#ffb300;
+
+  font-size:32px;
+
+  margin-bottom:20px;
+}
+
+.story-text p{
+  color:#ccc;
+
+  font-size:17px;
+
+  line-height:1.9;
+
+  margin-bottom:15px;
+}
+
+
+/* ================================
+   MISSION
+================================ */
+
+.mission{
+  text-align:center;
+
+  margin-bottom:70px;
+}
+
+.mission h2{
+  color:#ffb300;
+
+  font-size:32px;
+
+  margin-bottom:35px;
+}
+
+
+/* ================================
+   MISSION CARDS
+================================ */
+
+.mission-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap:25px;
+}
+
+.mission-card{
+  background:#161616;
+
+  border:1px solid #2c2c2c;
+
+  border-radius:14px;
+
+  padding:30px 20px;
+
+  transition:.3s;
+}
+
+.mission-card:hover{
+  transform:translateY(-6px);
+
+  border-color:#ffb300;
+}
+
+.mission-icon{
+  font-size:40px;
+
+  margin-bottom:15px;
+}
+
+.mission-card h3{
+  color:#ffb300;
+
+  margin-bottom:10px;
+
+  font-size:20px;
+}
+
+.mission-card p{
+  color:#aaa;
+
+  line-height:1.6;
+
+  font-size:15px;
+}
+
+
+/* ================================
+   QUOTE
+================================ */
+
+.quote{
+  background:#151515;
+
+  border-left:4px solid #ffb300;
+
+  padding:35px;
+
+  border-radius:10px;
+
+  text-align:center;
+
+  margin-bottom:70px;
+}
+
+.quote p{
+  color:#ddd;
+
+  font-size:22px;
+
+  line-height:1.7;
+
+  font-weight:600;
+}
+
+.quote span{
+  display:block;
+
+  margin-top:15px;
+
+  color:#ffb300;
+
+  font-size:15px;
+}
+
+
+/* ================================
+   FOOTER
+================================ */
+
+footer{
+  padding:25px;
+
+  text-align:center;
+
+  background:#000;
+
+  border-top:1px solid #222;
+
+  color:#666;
+
+  font-size:14px;
+}
+
+
+/* ================================
+   TABLET
+================================ */
+
+@media(max-width:900px){
+
+  .story{
+    grid-template-columns:1fr;
+  }
+
+  .mission-grid{
+    grid-template-columns:
+      repeat(2,1fr);
+  }
+
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media(max-width:600px){
+
+  header{
+    height:auto;
+
+    padding:15px 20px;
+
+    flex-direction:column;
+
+    gap:15px;
+  }
+
+  .logo{
+    font-size:17px;
+  }
+
+  .logo img{
+    width:45px;
+    height:45px;
+  }
+
+  nav{
+    gap:16px;
+  }
+
+  nav a{
+    font-size:14px;
+  }
+
+  .about-hero{
+    padding:55px 20px 40px;
+  }
+
+  .about-hero h1{
+    font-size:35px;
+  }
+
+  .about-hero p{
+    font-size:16px;
+  }
+
+  .about-content{
+    padding:50px 20px;
+  }
+
+  .story-image{
+    height:250px;
+  }
+
+  .story-text h2{
+    font-size:27px;
+  }
+
+  .story-text p{
+    font-size:16px;
+  }
+
+  .mission-grid{
+    grid-template-columns:1fr;
+  }
+
+  .quote{
+    padding:25px 20px;
+  }
+
+  .quote p{
+    font-size:18px;
+  }
+
+}
+
 </style>
 </head>
 
+
 <body>
 
+
+<!-- ================================
+     HEADER
+================================ -->
+
 <header>
+
   <a href="index.html" class="logo">
-    <img src="assets/logo.png" alt="">
-    CCS Crispy Chicken Skin
+
+    <img
+      src="assets/logo.png"
+      alt="CCS Logo"
+    >
+
+    <span>
+      CCS Crispy Chicken Skin
+    </span>
+
   </a>
 
+
   <nav>
-    <a href="home.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="products.html">Products</a>
+
+    <a href="home.html">
+      Home
+    </a>
+
+    <a href="about.html">
+      About
+    </a>
+
+    <a href="products.html">
+      Products
+    </a>
+
     <a href="cart.html" class="cart-icon">
-    🛒
-    <span id="cart-count">0</span>
-</a>
+
+      🛒
+
+      <span id="cart-count">
+        0
+      </span>
+
+    </a>
+
   </nav>
+
 </header>
 
-<section>
-  <h2>ความเป็นมา</h2>
+
+
+<!-- ================================
+     ABOUT HERO
+================================ -->
+
+<section class="about-hero">
+
+  <h1>
+    About CCS
+  </h1>
+
   <p>
-    Crispy Chicken Skin (CCS) เริ่มต้นจากความหลงใหลในหนังไก่กรอบ
-    เราใช้เวลาพัฒนาสูตรและคัดสรรวัตถุดิบอย่างพิถีพิถัน
-    เพื่อให้ได้หนังไก่ที่กรอบ อร่อย และมีเอกลักษณ์ไม่เหมือนใคร
-    จนกลายมาเป็นแบรนด์ CCS ในวันนี้
+    เรื่องราวของ CCS Crispy Chicken Skin
+    และความตั้งใจในการสร้างหนังไก่กรอบ
+    ที่อร่อยและมีเอกลักษณ์
   </p>
+
 </section>
+
+
+
+<!-- ================================
+     ABOUT CONTENT
+================================ -->
+
+<section class="about-content">
+
+
+  <!-- STORY -->
+
+  <div class="story">
+
+
+    <div class="story-image">
+
+      <img
+        src="Images/หนังไก่.jpg"
+        alt="CCS Crispy Chicken Skin"
+      >
+
+    </div>
+
+
+    <div class="story-text">
+
+      <h2>
+        ความเป็นมา
+      </h2>
+
+      <p>
+        Crispy Chicken Skin (CCS)
+        เริ่มต้นจากความหลงใหลในหนังไก่กรอบ
+        และความต้องการสร้างผลิตภัณฑ์
+        ที่มีรสชาติเป็นเอกลักษณ์
+      </p>
+
+      <p>
+        เราใช้เวลาในการพัฒนาสูตร
+        และคัดสรรวัตถุดิบอย่างพิถีพิถัน
+        เพื่อให้ได้หนังไก่ที่กรอบ
+        หอม และอร่อยในทุกคำ
+      </p>
+
+      <p>
+        จากความตั้งใจเล็ก ๆ
+        จึงค่อย ๆ พัฒนากลายมาเป็น
+        <strong>CCS Crispy Chicken Skin</strong>
+        ในวันนี้
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- MISSION -->
+
+  <div class="mission">
+
+    <h2>
+      สิ่งที่เราให้ความสำคัญ
+    </h2>
+
+
+    <div class="mission-grid">
+
+
+      <div class="mission-card">
+
+        <div class="mission-icon">
+          🍗
+        </div>
+
+        <h3>
+          คุณภาพ
+        </h3>
+
+        <p>
+          ใส่ใจในการเลือกวัตถุดิบ
+          และกระบวนการผลิต
+          เพื่อให้ได้สินค้าที่มีคุณภาพ
+        </p>
+
+      </div>
+
+
+      <div class="mission-card">
+
+        <div class="mission-icon">
+          ⭐
+        </div>
+
+        <h3>
+          รสชาติ
+        </h3>
+
+        <p>
+          พัฒนาสูตรอย่างต่อเนื่อง
+          เพื่อให้หนังไก่กรอบ
+          มีรสชาติอร่อยและเป็นเอกลักษณ์
+        </p>
+
+      </div>
+
+
+      <div class="mission-card">
+
+        <div class="mission-icon">
+          ❤️
+        </div>
+
+        <h3>
+          ความใส่ใจ
+        </h3>
+
+        <p>
+          เราใส่ใจในทุกขั้นตอน
+          เพราะอยากให้ลูกค้าได้รับ
+          ประสบการณ์ที่ดีที่สุด
+        </p>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+
+
+  <!-- QUOTE -->
+
+  <div class="quote">
+
+    <p>
+      “กรอบจริง อร่อยจริง
+      เขย่าโลกไปกับ CCS”
+    </p>
+
+    <span>
+      CCS Crispy Chicken Skin
+    </span>
+
+  </div>
+
+
+</section>
+
+
+
+<!-- ================================
+     FOOTER
+================================ -->
+
+<footer>
+  © 2026 CCS Crispy Chicken Skin
+</footer>
+
+
+
+<!-- ================================
+     CART JS
+================================ -->
+
+<script src="cart.js"></script>
 
 </body>
 </html>

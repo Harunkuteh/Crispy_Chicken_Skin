@@ -1,11 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Home | CCS</title>
 <script src="cart.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
 
 /* ===== RESET ===== */
 *{
@@ -14,60 +15,98 @@
   box-sizing:border-box;
 }
 
+
 /* ===== BODY ===== */
 body{
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family:"Segoe UI",Arial,sans-serif;
   background:#0b0b0b;
   color:#fff;
 }
 
-/* ===== HEADER ===== */
+
+/* ================================
+   HEADER
+================================ */
+
 header{
+  height:90px;
+
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:20px 60px;
+
+  padding:0 60px;
+
   background:#000;
+
   border-bottom:1px solid #222;
 }
+
+
+/* ===== LOGO ===== */
 
 .logo{
   display:flex;
   align-items:center;
+
   gap:12px;
-  text-decoration:none;
+
   color:#fff;
+
+  text-decoration:none;
+
   font-size:20px;
+
   font-weight:700;
-  margin-left:-60px;
+}
+
+.logo img{
+  width:60px;
+  height:60px;
+
+  object-fit:contain;
 }
 
 .logo:hover{
-  opacity:0.85;
+  opacity:.85;
 }
+
+
+/* ================================
+   NAV
+================================ */
 
 nav{
   display:flex;
-  gap:20px;
+  align-items:center;
+  gap:28px;
 }
 
 nav a{
-  color:#fff;
-  text-decoration:none;
-  font-size:16px;
   position:relative;
-  font-weight:700; /* ตัวหนา */
+
+  color:#fff;
+
+  text-decoration:none;
+
+  font-size:16px;
+
+  font-weight:700;
 }
 
-
 nav a::after{
-  content:'';
+  content:"";
+
   position:absolute;
+
   left:0;
-  bottom:-6px;
+  bottom:-7px;
+
   width:0;
   height:2px;
+
   background:#ffb300;
+
   transition:.3s;
 }
 
@@ -76,53 +115,620 @@ nav a:hover::after{
 }
 
 
-/* ===== CONTENT ===== */
-section{
-  padding:60px;
+/* ================================
+   CART
+================================ */
+
+.cart-icon{
+  position:relative;
+
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+
+  color:#fff;
+
+  font-size:22px;
 }
 
-section h2{
-  color:#ffb300;
-  font-size:32px;
+#cart-count{
+  position:absolute;
+
+  top:-10px;
+  right:-13px;
+
+  width:20px;
+  height:20px;
+
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+
+  background:#ff3333;
+
+  color:#fff;
+
+  border-radius:50%;
+
+  font-size:11px;
+
+  font-weight:700;
+
+  line-height:1;
+
+  border:2px solid #000;
+}
+
+
+/* ================================
+   HERO
+================================ */
+
+.hero{
+  min-height:520px;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  text-align:center;
+
+  padding:70px 20px;
+
+  position:relative;
+
+  overflow:hidden;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #252525 0%,
+      #0b0b0b 65%,
+      #000 100%
+    );
+}
+
+
+/* แสงพื้นหลัง */
+
+.hero::before{
+  content:"";
+
+  position:absolute;
+
+  width:500px;
+  height:500px;
+
+  background:#ffb300;
+
+  opacity:.06;
+
+  border-radius:50%;
+
+  filter:blur(90px);
+}
+
+
+/* ===== HERO CONTENT ===== */
+
+.hero-content{
+  position:relative;
+
+  z-index:2;
+
+  max-width:800px;
+}
+
+
+/* ===== HERO LOGO ===== */
+
+.hero-logo{
+  width:120px;
+  height:120px;
+
+  object-fit:contain;
+
   margin-bottom:20px;
 }
 
-section p{
-  font-size:18px;
-  max-width:600px;
-  line-height:1.6;
+
+/* ===== HERO TITLE ===== */
+
+.hero h1{
+  font-size:50px;
+
+  font-weight:800;
+
+  margin-bottom:15px;
 }
+
+.hero h1 span{
+  color:#ffb300;
+}
+
+
+/* ===== HERO TEXT ===== */
+
+.hero p{
+  color:#ccc;
+
+  font-size:18px;
+
+  line-height:1.8;
+
+  max-width:650px;
+
+  margin:0 auto 30px;
+}
+
+
+/* ===== BUTTON ===== */
+
+.shop-btn{
+  display:inline-block;
+
+  padding:14px 35px;
+
+  background:#ffb300;
+
+  color:#000;
+
+  text-decoration:none;
+
+  border-radius:8px;
+
+  font-weight:700;
+
+  transition:.3s;
+}
+
+.shop-btn:hover{
+  background:#ffc233;
+
+  transform:translateY(-3px);
+}
+
+
+/* ================================
+   FEATURES
+================================ */
+
+.features{
+  max-width:1100px;
+
+  margin:0 auto;
+
+  padding:70px 30px;
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap:25px;
+
+  text-align:center;
+}
+
+
+/* ===== FEATURE CARD ===== */
+
+.feature{
+  background:#161616;
+
+  border:1px solid #2c2c2c;
+
+  border-radius:14px;
+
+  padding:30px 20px;
+
+  transition:.3s;
+}
+
+.feature:hover{
+  border-color:#ffb300;
+
+  transform:translateY(-5px);
+}
+
+
+/* ===== ICON ===== */
+
+.feature-icon{
+  font-size:40px;
+
+  margin-bottom:15px;
+}
+
+
+/* ===== FEATURE TITLE ===== */
+
+.feature h3{
+  color:#ffb300;
+
+  margin-bottom:10px;
+
+  font-size:20px;
+}
+
+
+/* ===== FEATURE TEXT ===== */
+
+.feature p{
+  color:#aaa;
+
+  line-height:1.6;
+
+  font-size:15px;
+}
+
+
+/* ================================
+   ABOUT PREVIEW
+================================ */
+
+.about-preview{
+  background:#111;
+
+  border-top:1px solid #222;
+
+  border-bottom:1px solid #222;
+
+  padding:70px 30px;
+
+  text-align:center;
+}
+
+.about-preview h2{
+  color:#ffb300;
+
+  font-size:32px;
+
+  margin-bottom:18px;
+}
+
+.about-preview p{
+  max-width:700px;
+
+  margin:0 auto 25px;
+
+  color:#ccc;
+
+  line-height:1.8;
+
+  font-size:17px;
+}
+
+.about-btn{
+  display:inline-block;
+
+  color:#ffb300;
+
+  border:1px solid #ffb300;
+
+  padding:11px 25px;
+
+  border-radius:7px;
+
+  text-decoration:none;
+
+  font-weight:700;
+
+  transition:.3s;
+}
+
+.about-btn:hover{
+  background:#ffb300;
+
+  color:#000;
+}
+
+
+/* ================================
+   FOOTER
+================================ */
+
+footer{
+  padding:25px;
+
+  text-align:center;
+
+  background:#000;
+
+  color:#666;
+
+  font-size:14px;
+}
+
+
+/* ================================
+   TABLET
+================================ */
+
+@media(max-width:900px){
+
+  .features{
+    grid-template-columns:
+      repeat(2,1fr);
+  }
+
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media(max-width:600px){
+
+  header{
+    height:auto;
+
+    padding:15px 20px;
+
+    flex-direction:column;
+
+    gap:15px;
+  }
+
+  .logo{
+    font-size:17px;
+  }
+
+  .logo img{
+    width:45px;
+    height:45px;
+  }
+
+  nav{
+    gap:16px;
+  }
+
+  nav a{
+    font-size:14px;
+  }
+
+  .hero{
+    min-height:500px;
+
+    padding:50px 20px;
+  }
+
+  .hero-logo{
+    width:100px;
+    height:100px;
+  }
+
+  .hero h1{
+    font-size:34px;
+  }
+
+  .hero p{
+    font-size:16px;
+  }
+
+  .features{
+    grid-template-columns:1fr;
+
+    padding:50px 20px;
+  }
+
+  .about-preview{
+    padding:50px 20px;
+  }
+
+}
+
 </style>
 </head>
 
+
 <body>
 
+
+<!-- ================================
+     HEADER
+================================ -->
+
 <header>
-  <!-- โลโก้กดกลับหน้า Landing Page -->
+
   <a href="index.html" class="logo">
-    <img src="assets/logo.png" width="60" alt="">
-    <span>CCS Crispy Chicken Skin</span>
+
+    <img
+      src="assets/logo.png"
+      alt="CCS Logo"
+    >
+
+    <span>
+      CCS Crispy Chicken Skin
+    </span>
+
   </a>
 
+
   <nav>
-    <a href="home.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="products.html">Products</a>
+
+    <a href="home.html">
+      Home
+    </a>
+
+    <a href="about.html">
+      About
+    </a>
+
+    <a href="products.html">
+      Products
+    </a>
+
     <a href="cart.html" class="cart-icon">
-    🛒
-    <span id="cart-count">0</span>
-</a>
+
+      🛒
+
+      <span id="cart-count">
+        0
+      </span>
+
+    </a>
+
   </nav>
+
 </header>
 
-<section>
-  <h2>แนะนำร้าน</h2>
-  <p>
-    CCS คือร้านหนังไก่กรอบคุณภาพ กรอบจริง เขย่าโลก!
-    เราคัดสรรวัตถุดิบและพัฒนาสูตรเฉพาะ เพื่อให้ได้รสชาติที่กรอบ
-    อร่อย และแตกต่างไม่เหมือนใคร
-  </p>
+
+
+<!-- ================================
+     HERO
+================================ -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <img
+      src="assets/logo.png"
+      alt="CCS Crispy Chicken Skin"
+      class="hero-logo"
+    >
+
+    <h1>
+      CCS
+      <span>Crispy Chicken Skin</span>
+    </h1>
+
+    <p>
+      หนังไก่กรอบคุณภาพ
+      กรอบจริง เขย่าโลก!
+      <br>
+
+      คัดสรรวัตถุดิบและพัฒนาสูตรเฉพาะ
+      เพื่อให้ได้ความกรอบและรสชาติที่อร่อยในทุกคำ
+    </p>
+
+    <a
+      href="products.html"
+      class="shop-btn"
+    >
+      🛒 ดูสินค้า
+    </a>
+
+  </div>
+
 </section>
+
+
+
+<!-- ================================
+     FEATURES
+================================ -->
+
+<section class="features">
+
+
+  <div class="feature">
+
+    <div class="feature-icon">
+      🍗
+    </div>
+
+    <h3>
+      กรอบเต็มคำ
+    </h3>
+
+    <p>
+      หนังไก่กรอบ เนื้อสัมผัสดี
+      อร่อยและเพลิดเพลินในทุกคำ
+    </p>
+
+  </div>
+
+
+  <div class="feature">
+
+    <div class="feature-icon">
+      ⭐
+    </div>
+
+    <h3>
+      สูตรเฉพาะ CCS
+    </h3>
+
+    <p>
+      พัฒนารสชาติและสูตรเฉพาะ
+      ให้มีเอกลักษณ์ในแบบของ CCS
+    </p>
+
+  </div>
+
+
+  <div class="feature">
+
+    <div class="feature-icon">
+      ❤️
+    </div>
+
+    <h3>
+      ใส่ใจทุกขั้นตอน
+    </h3>
+
+    <p>
+      คัดสรรวัตถุดิบและใส่ใจ
+      ในการทำทุกขั้นตอน
+    </p>
+
+  </div>
+
+
+</section>
+
+
+
+<!-- ================================
+     ABOUT PREVIEW
+================================ -->
+
+<section class="about-preview">
+
+  <h2>
+    เกี่ยวกับ CCS
+  </h2>
+
+  <p>
+    Crispy Chicken Skin (CCS)
+    เริ่มต้นจากความหลงใหลในหนังไก่กรอบ
+    และความตั้งใจที่จะสร้างหนังไก่กรอบ
+    ที่มีรสชาติและเอกลักษณ์เป็นของตัวเอง
+  </p>
+
+  <a
+    href="about.html"
+    class="about-btn"
+  >
+    อ่านเพิ่มเติม
+  </a>
+
+</section>
+
+
+
+<!-- ================================
+     FOOTER
+================================ -->
+
+<footer>
+  © 2026 CCS Crispy Chicken Skin
+</footer>
+
+
+
+<!-- ================================
+     CART -->
+================================ -->
+
+<script src="cart.js"></script>
 
 </body>
 </html>
