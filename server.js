@@ -7,31 +7,25 @@ const path = require("path");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// ตรวจสอบค่าตั้งต้น
 if (!process.env.TELEGRAM_BOT_TOKEN ||
     !process.env.TELEGRAM_CHAT_ID) {
-  console.error("กรุณาตั้งค่า Telegram ในไฟล์ .env");
+  console.error("กรุณาตรวจสอบไฟล์ .env");
   process.exit(1);
 }
 
 app.use(express.json({ limit: "20kb" }));
-
-// เปิดไฟล์เว็บไซต์จากโฟลเดอร์โปรเจกต์
 app.use(express.static(__dirname));
 
-// ราคาสินค้าจากฝั่งเซิร์ฟเวอร์
 const PRODUCTS = {
   original: { name: "Original", price: 50 },
   bbq: { name: "BBQ", price: 55 },
   spicy: { name: "Spicy", price: 55 }
 };
 
-// รับคำสั่งซื้อ
 app.post("/api/order", async (req, res) => {
   try {
     const { customer, items } = req.body || {};
 
-    // ตรวจสอบข้อมูลลูกค้า
     if (
       !customer ||
       typeof customer.name !== "string" ||
@@ -58,12 +52,7 @@ app.post("/api/order", async (req, res) => {
       });
     }
 
-    // ตรวจสอบรายการสินค้า
-    if (
-      !Array.isArray(items) ||
-      items.length < 1 ||
-      items.length > 3
-    ) {
+    if (!Array.isArray(items) || items.length < 1 || items.length > 3) {
       return res.status(400).json({
         success: false,
         message: "รายการสินค้าไม่ถูกต้อง"
@@ -71,7 +60,7 @@ app.post("/api/order", async (req, res) => {
     }
 
     let total = 0;
-    const orderLines = [];
+    const lines = [];
     const seen = new Set();
 
     for (const item of items) {
@@ -95,12 +84,11 @@ app.post("/api/order", async (req, res) => {
       const subtotal = product.price * item.quantity;
       total += subtotal;
 
-      orderLines.push(
+      lines.push(
         `${product.name} x ${item.quantity} = ${subtotal} บาท`
       );
     }
 
-    // สร้างข้อความแจ้งเตือน
     const message = [
       "🛒 คำสั่งซื้อใหม่ CCS",
       "------------------------",
@@ -109,15 +97,13 @@ app.post("/api/order", async (req, res) => {
       `ที่อยู่: ${address}`,
       "",
       "รายการสินค้า:",
-      ...orderLines,
+      ...lines,
       "",
       `ยอดรวม: ${total} บาท`,
       `หมายเหตุ: ${note || "-"}`,
-      "------------------------",
-      "กรุณาติดต่อกลับเพื่อยืนยันคำสั่งซื้อ"
+      "------------------------"
     ].join("\n");
 
-    // ส่งข้อความไป Telegram
     const telegramResponse = await fetch(
       `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`,
       {
@@ -132,33 +118,32 @@ app.post("/api/order", async (req, res) => {
       }
     );
 
-    const telegramResult = await telegramResponse.json();
+    const result = await telegramResponse.json();
 
-    if (!telegramResponse.ok || !telegramResult.ok) {
-      console.error("Telegram API error:", telegramResult);
+    if (!telegramResponse.ok || !result.ok) {
+      console.error("Telegram error:", result);
 
       return res.status(502).json({
         success: false,
-        message: "ส่งข้อความไป Telegram ไม่สำเร็จ"
+        message: "ส่งข้อความ Telegram ไม่สำเร็จ"
       });
     }
 
-    return res.json({
+    res.json({
       success: true,
       message: "ส่งคำสั่งซื้อเรียบร้อยแล้ว"
     });
 
   } catch (error) {
-    console.error("Order error:", error);
+    console.error(error);
 
-    return res.status(500).json({
+    res.status(500).json({
       success: false,
       message: "เกิดข้อผิดพลาดในระบบ"
     });
   }
 });
 
-// เริ่มเซิร์ฟเวอร์
 app.listen(PORT, () => {
   console.log(`CCS Server running at http://localhost:${PORT}`);
 });
