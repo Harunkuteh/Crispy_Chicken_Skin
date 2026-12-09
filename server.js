@@ -146,4 +146,10 @@ app.post("/api/order", async (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`CCS Server running at http://localhost:${PORT}`);
+  app.get("/api/health", (req, res) => {
+  res.json({
+    success: true,
+    message: "CCS API is working"
+  });
+});
 });
