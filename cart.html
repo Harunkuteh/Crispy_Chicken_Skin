@@ -936,18 +936,36 @@ document
     submitButton.textContent = "กำลังส่งคำสั่งซื้อ...";
 
     try {
-      const response = await fetch("/api/order", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          customer: customer,
-          items: cart
-        })
-      });
+ 
+const response = await fetch("/api/order", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    customer: customer,
+    items: cart
+  })
+});
 
-      const result = await response.json();
+const contentType = response.headers.get("content-type") || "";
+
+if (!contentType.includes("application/json")) {
+  const text = await response.text();
+
+  console.error("Server ส่งกลับมาเป็น HTML:", text);
+
+  throw new Error(
+    "เซิร์ฟเวอร์ไม่ได้ส่ง JSON กลับมา กรุณาตรวจสอบ URL และ server.js"
+  );
+}
+
+const result = await response.json();
+
+if (!response.ok || !result.success) {
+  throw new Error(result.message || "ส่งคำสั่งซื้อไม่สำเร็จ");
+}
+
 
       if (!response.ok || !result.success) {
         throw new Error(
