@@ -1,1112 +1,987 @@
 
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cart | CCS</title>
-<script src="cart.js"></script>
+<meta name="theme-color" content="#090909">
+
+<title>Cart | CCS Crispy Chicken Skin</title>
+
 <style>
-
-/* ===== RESET ===== */
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-
-/* ===== BODY ===== */
-body{
-  font-family:"Segoe UI",Arial,sans-serif;
-  background:#0b0b0b;
-  color:#fff;
-  min-height:100vh;
+:root {
+  --gold: #ffb900;
+  --gold-light: #ffd45c;
+  --black: #090909;
+  --card: #151515;
+  --muted: #aaa;
 }
 
-
-/* ================================
-   HEADER
-================================ */
-
-header{
-  height:90px;
-
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-
-  padding:0 60px;
-
-  background:#000;
-
-  border-bottom:1px solid #222;
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--black);
+  color: #fff;
+  overflow-x: hidden;
 }
 
+/* NAVBAR */
 
-/* ===== LOGO ===== */
-
-.logo{
-  display:flex;
-  align-items:center;
-
-  gap:12px;
-
-  color:#fff;
-
-  text-decoration:none;
-
-  font-size:20px;
-
-  font-weight:700;
+header {
+  min-height: 82px;
+  padding: 12px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0,0,0,.94);
+  border-bottom: 1px solid #252525;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
 }
 
-.logo img{
-  width:60px;
-  height:60px;
-
-  object-fit:contain;
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: white;
+  font-size: 19px;
+  font-weight: 800;
 }
 
-.logo:hover{
-  opacity:.85;
+.logo img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
 }
 
-
-/* ================================
-   NAV
-================================ */
-
-nav{
-  display:flex;
-  align-items:center;
-  gap:28px;
+.logo span {
+  color: var(--gold);
 }
 
-nav a{
-  position:relative;
-
-  color:#fff;
-
-  text-decoration:none;
-
-  font-size:16px;
-
-  font-weight:700;
+nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
 }
 
-nav a::after{
-  content:"";
-
-  position:absolute;
-
-  left:0;
-  bottom:-7px;
-
-  width:0;
-  height:2px;
-
-  background:#ffb300;
-
-  transition:.3s;
+nav a {
+  color: #ddd;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: .3s;
 }
 
-nav a:hover::after{
-  width:100%;
+nav a:hover,
+nav a.active {
+  color: var(--gold);
 }
 
+/* CART ICON */
 
-/* ================================
-   CART ICON
-================================ */
-
-.cart-icon{
-  position:relative;
-
-  display:flex;
-
-  align-items:center;
-  justify-content:center;
-
-  color:#fff;
-
-  font-size:22px;
+.cart-icon {
+  position: relative;
+  font-size: 23px;
 }
 
-#cart-count{
-  position:absolute;
-
-  top:-10px;
-  right:-13px;
-
-  width:20px;
-  height:20px;
-
-  display:flex;
-
-  align-items:center;
-  justify-content:center;
-
-  background:#ff3333;
-
-  color:#fff;
-
-  border-radius:50%;
-
-  font-size:11px;
-
-  font-weight:700;
-
-  line-height:1;
-
-  border:2px solid #000;
+#cart-count {
+  position: absolute;
+  top: -10px;
+  right: -13px;
+  width: 19px;
+  height: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e33;
+  color: white;
+  border: 2px solid #000;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: bold;
 }
 
+/* HERO */
 
-/* ================================
-   PAGE TITLE
-================================ */
-
-.cart-header{
-  text-align:center;
-
-  padding:55px 20px 35px;
+.hero {
+  min-height: 300px;
+  padding: 65px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 
   background:
-    radial-gradient(
-      circle at center,
-      #242424 0%,
-      #0b0b0b 65%,
-      #000 100%
-    );
+    radial-gradient(ellipse at 50% 50%, #382707 0%, transparent 55%),
+    linear-gradient(120deg, #080808, #17120a);
 }
 
-.cart-header h1{
-  font-size:42px;
-
-  color:#ffb300;
-
-  margin-bottom:10px;
+.tag {
+  display: inline-block;
+  padding: 9px 17px;
+  color: var(--gold-light);
+  background: rgba(255,185,0,.09);
+  border: 1px solid rgba(255,185,0,.35);
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
 }
 
-.cart-header p{
-  color:#999;
-
-  font-size:16px;
+.hero h1 {
+  font-size: clamp(40px, 5vw, 58px);
+  font-weight: 900;
 }
 
-
-/* ================================
-   CART CONTAINER
-================================ */
-
-.cart-container{
-  max-width:1100px;
-
-  margin:0 auto;
-
-  padding:30px;
+.hero h1 span {
+  color: var(--gold);
 }
 
-
-/* ================================
-   CART ITEM
-================================ */
-
-.cart-item{
-  display:flex;
-
-  align-items:center;
-
-  gap:20px;
-
-  background:#161616;
-
-  border:1px solid #2c2c2c;
-
-  border-radius:14px;
-
-  padding:20px;
-
-  margin-bottom:18px;
-
-  transition:.3s;
+.hero p {
+  color: #bbb;
+  margin-top: 15px;
+  font-size: 15px;
 }
 
-.cart-item:hover{
-  border-color:#555;
+/* MAIN */
+
+.cart-container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 75px 30px 100px;
 }
 
-
-/* ===== PRODUCT IMAGE ===== */
-
-.cart-item-image{
-  width:100px;
-  height:100px;
-
-  flex-shrink:0;
-
-  border-radius:10px;
-
-  overflow:hidden;
-
-  background:#222;
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
 }
 
-.cart-item-image img{
-  width:100%;
-  height:100%;
-
-  object-fit:cover;
+.section-heading small {
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 2px;
 }
 
-
-/* ===== PRODUCT INFO ===== */
-
-.cart-item-info{
-  flex:1;
+.section-heading h2 {
+  font-size: 32px;
+  margin-top: 10px;
 }
 
-.cart-item-info h3{
-  font-size:20px;
-
-  margin-bottom:8px;
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 10px;
 }
 
-.cart-item-info .item-price{
-  color:#ffb300;
+/* CART PANEL */
 
-  font-weight:700;
-
-  font-size:17px;
+.cart-panel {
+  background: linear-gradient(145deg, #191919, #101010);
+  border: 1px solid #292929;
+  border-radius: 16px;
+  padding: 30px;
 }
 
-
-/* ================================
-   QUANTITY
-================================ */
-
-.quantity-box{
-  display:flex;
-
-  align-items:center;
-
-  gap:8px;
+.cart-panel h3 {
+  color: var(--gold);
+  font-size: 21px;
+  margin-bottom: 20px;
 }
 
-.quantity-box button{
-  width:32px;
-  height:32px;
+/* CART ITEM */
 
-  border:1px solid #444;
-
-  background:#222;
-
-  color:#fff;
-
-  border-radius:6px;
-
-  cursor:pointer;
-
-  font-size:18px;
+.cart-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 22px;
+  padding: 20px 0;
+  border-bottom: 1px solid #292929;
 }
 
-.quantity-box button:hover{
-  background:#ffb300;
-
-  color:#000;
-
-  border-color:#ffb300;
+.item-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
-.quantity-box span{
-  min-width:30px;
-
-  text-align:center;
-
-  font-weight:700;
+.item-image {
+  width: 85px;
+  height: 85px;
+  object-fit: cover;
+  background: #222;
+  border: 1px solid #333;
+  border-radius: 10px;
 }
 
-
-/* ================================
-   ITEM TOTAL
-================================ */
-
-.item-total{
-  width:100px;
-
-  text-align:right;
-
-  color:#fff;
-
-  font-size:17px;
-
-  font-weight:700;
+.item-name {
+  font-size: 18px;
+  font-weight: 700;
 }
 
-
-/* ================================
-   DELETE BUTTON
-================================ */
-
-.remove-btn{
-  border:none;
-
-  background:transparent;
-
-  color:#888;
-
-  font-size:20px;
-
-  cursor:pointer;
-
-  padding:8px;
+.item-price {
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 6px;
 }
 
-.remove-btn:hover{
-  color:#ff3333;
+.item-subtotal {
+  color: var(--gold);
+  font-size: 17px;
+  font-weight: 800;
+  min-width: 100px;
+  text-align: right;
 }
 
+/* QUANTITY */
 
-/* ================================
-   EMPTY CART
-================================ */
-
-.empty-cart{
-  display:none;
-
-  text-align:center;
-
-  background:#161616;
-
-  border:1px solid #2c2c2c;
-
-  border-radius:15px;
-
-  padding:60px 20px;
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.empty-cart .empty-icon{
-  font-size:60px;
-
-  margin-bottom:15px;
+.quantity-control button {
+  width: 32px;
+  height: 32px;
+  background: #090909;
+  border: 1px solid #555;
+  border-radius: 7px;
+  color: var(--gold);
+  font-size: 18px;
+  cursor: pointer;
+  transition: .3s;
 }
 
-.empty-cart h2{
-  color:#ffb300;
-
-  margin-bottom:10px;
+.quantity-control button:hover {
+  background: var(--gold);
+  color: #111;
+  border-color: var(--gold);
 }
 
-.empty-cart p{
-  color:#999;
-
-  margin-bottom:25px;
+.quantity-control span {
+  min-width: 20px;
+  text-align: center;
 }
 
+/* REMOVE */
 
-/* ================================
-   BUTTON
-================================ */
-
-.shop-btn{
-  display:inline-block;
-
-  padding:12px 28px;
-
-  background:#ffb300;
-
-  color:#000;
-
-  text-decoration:none;
-
-  border-radius:8px;
-
-  font-weight:700;
-
-  transition:.3s;
+.remove-btn {
+  background: transparent;
+  border: none;
+  color: #ff6969;
+  font-size: 13px;
+  cursor: pointer;
 }
 
-.shop-btn:hover{
-  background:#ffc233;
-
-  transform:translateY(-2px);
+.remove-btn:hover {
+  color: white;
 }
 
+/* EMPTY CART */
 
-/* ================================
-   SUMMARY
-================================ */
-
-.summary{
-  background:#161616;
-
-  border:1px solid #333;
-
-  border-radius:15px;
-
-  padding:25px;
-
-  margin-top:30px;
-
-  margin-left:auto;
-
-  max-width:450px;
+.empty-cart {
+  text-align: center;
+  padding: 55px 20px;
 }
 
-.summary h2{
-  color:#ffb300;
-
-  font-size:24px;
-
-  margin-bottom:20px;
+.empty-cart .icon {
+  font-size: 55px;
+  margin-bottom: 15px;
 }
 
-.summary-row{
-  display:flex;
-
-  justify-content:space-between;
-
-  color:#bbb;
-
-  margin-bottom:12px;
+.empty-cart h3 {
+  color: var(--gold);
+  margin-bottom: 10px;
 }
 
-.summary-row.total{
-  border-top:1px solid #333;
-
-  padding-top:18px;
-
-  margin-top:15px;
-
-  color:#fff;
-
-  font-size:22px;
-
-  font-weight:700;
+.empty-cart p {
+  color: #aaa;
 }
 
-.summary-row.total span:last-child{
-  color:#ffb300;
+.shop-btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 13px 28px;
+  background: var(--gold);
+  color: #111;
+  border-radius: 9px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: .3s;
 }
 
-
-/* ================================
-   CHECKOUT
-================================ */
-
-.checkout-btn{
-  display:block;
-
-  width:100%;
-
-  text-align:center;
-
-  margin-top:20px;
-
-  padding:14px;
-
-  background:#ffb300;
-
-  color:#000;
-
-  text-decoration:none;
-
-  border-radius:8px;
-
-  font-weight:700;
-
-  transition:.3s;
+.shop-btn:hover {
+  background: var(--gold-light);
+  transform: translateY(-3px);
 }
 
-.checkout-btn:hover{
-  background:#ffc233;
+/* TOTAL */
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 0;
+  margin-top: 15px;
+  border-top: 1px solid #40351f;
 }
 
-
-/* ================================
-   CONTINUE SHOPPING
-================================ */
-
-.continue-shopping{
-  display:block;
-
-  text-align:center;
-
-  margin-top:18px;
-
-  color:#aaa;
-
-  text-decoration:none;
-
-  font-size:14px;
+.summary span {
+  color: #ddd;
+  font-size: 17px;
 }
 
-.continue-shopping:hover{
-  color:#ffb300;
+.summary strong {
+  color: var(--gold);
+  font-size: 27px;
 }
 
+/* CHECKOUT */
 
-/* ================================
-   FOOTER
-================================ */
-
-footer{
-  margin-top:60px;
-
-  padding:25px;
-
-  text-align:center;
-
-  background:#000;
-
-  border-top:1px solid #222;
-
-  color:#666;
-
-  font-size:14px;
+.checkout {
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 1px solid #292929;
 }
 
+.checkout h3 {
+  margin-bottom: 22px;
+}
 
-/* ================================
-   MOBILE
-================================ */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
 
-@media(max-width:700px){
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
 
-  header{
-    height:auto;
+.field.full {
+  grid-column: 1 / -1;
+}
 
-    padding:15px 20px;
+.field label {
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 600;
+}
 
-    flex-direction:column;
+.field input,
+.field textarea {
+  width: 100%;
+  background: #090909;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 13px;
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
 
-    gap:15px;
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--gold);
+}
+
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* CHECKOUT BUTTON */
+
+.checkout-btn {
+  display: block;
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px;
+  background: var(--gold);
+  color: #111;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.checkout-btn:hover {
+  background: var(--gold-light);
+  transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 20px;
+  text-align: center;
+  background: #000;
+  border-top: 1px solid #222;
+}
+
+footer strong {
+  color: var(--gold);
+}
+
+footer p {
+  color: #777;
+  font-size: 13px;
+  margin-top: 9px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+
+  header {
+    padding: 13px 5%;
   }
 
-  .logo{
-    font-size:17px;
+  nav {
+    gap: 16px;
   }
 
-  .logo img{
-    width:45px;
-    height:45px;
+  .cart-item {
+    grid-template-columns: 1fr auto;
+    gap: 15px;
   }
 
-  nav{
-    gap:16px;
+  .item-subtotal {
+    text-align: left;
   }
-
-  nav a{
-    font-size:14px;
-  }
-
-  .cart-container{
-    padding:20px;
-  }
-
-  .cart-item{
-    flex-wrap:wrap;
-
-    padding:15px;
-  }
-
-  .cart-item-image{
-    width:80px;
-    height:80px;
-  }
-
-  .cart-item-info{
-    min-width:calc(100% - 110px);
-  }
-
-  .quantity-box{
-    margin-left:100px;
-  }
-
-  .item-total{
-    margin-left:auto;
-  }
-
-  .remove-btn{
-    margin-left:auto;
-  }
-
-  .summary{
-    max-width:100%;
-
-    margin-left:0;
-  }
-
 }
 
+@media(max-width: 600px) {
+
+  header {
+    flex-direction: column;
+    gap: 14px;
+    padding: 13px 12px;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .logo img {
+    width: 43px;
+    height: 43px;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: center;
+    gap: 17px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 55px 20px;
+  }
+
+  .cart-container {
+    padding: 55px 15px 70px;
+  }
+
+  .cart-panel {
+    padding: 20px 15px;
+  }
+
+  .cart-item {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+
+  .item-image {
+    width: 65px;
+    height: 65px;
+  }
+
+  .item-name {
+    font-size: 15px;
+  }
+
+  .quantity-control {
+    grid-column: 1;
+  }
+
+  .item-subtotal {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: right;
+    min-width: 0;
+  }
+
+  .remove-btn {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .summary strong {
+    font-size: 21px;
+  }
+}
 </style>
 </head>
 
-
 <body>
 
-
-<!-- ================================
-     HEADER
-================================ -->
+<!-- HEADER -->
 
 <header>
 
   <a href="index.html" class="logo">
-
-    <img
-      src="assets/logo.png"
-      alt="CCS Logo"
-    >
-
-    <span>
-      CCS Crispy Chicken Skin
-    </span>
-
+    <img src="Images/logo.png" alt="CCS Logo">
+    <div>CCS <span>Crispy Chicken Skin</span></div>
   </a>
 
-
   <nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="products.html">Products</a>
 
-    <a href="home.html">
-      Home
-    </a>
-
-    <a href="about.html">
-      About
-    </a>
-
-    <a href="products.html">
-      Products
-    </a>
-
-    <a href="cart.html" class="cart-icon">
-
+    <a href="cart.html" class="cart-icon active">
       🛒
-
-      <span id="cart-count">
-        0
-      </span>
-
+      <span id="cart-count">0</span>
     </a>
-
   </nav>
 
 </header>
 
+<!-- HERO -->
 
+<section class="hero">
 
-<!-- ================================
-     TITLE
-================================ -->
+  <div>
+    <div class="tag">✦ CCS CRISPY CHICKEN SKIN</div>
 
-<section class="cart-header">
+    <h1>SHOPPING <span>CART</span></h1>
 
-  <h1>
-    🛒 ตะกร้าสินค้า
-  </h1>
-
-  <p>
-    ตรวจสอบรายการสินค้าของคุณก่อนสั่งซื้อ
-  </p>
+    <p>ตรวจสอบรายการสินค้าและข้อมูลก่อนสั่งซื้อ</p>
+  </div>
 
 </section>
 
-
-
-<!-- ================================
-     CART
-================================ -->
+<!-- CART -->
 
 <main class="cart-container">
 
-
-  <!-- EMPTY CART -->
-
-  <div
-    class="empty-cart"
-    id="empty-cart"
-  >
-
-    <div class="empty-icon">
-      🛒
-    </div>
-
-    <h2>
-      ยังไม่มีสินค้าในตะกร้า
-    </h2>
-
-    <p>
-      เลือกหนังไก่กรอบที่คุณชื่นชอบ
-      แล้วเพิ่มลงตะกร้าได้เลย
-    </p>
-
-    <a
-      href="products.html"
-      class="shop-btn"
-    >
-      เลือกซื้อสินค้า
-    </a>
-
+  <div class="section-heading">
+    <small>YOUR ORDER</small>
+    <h2>ตะกร้าสินค้าของคุณ</h2>
+    <p>ตรวจสอบจำนวนและยอดรวมสินค้าก่อนยืนยันคำสั่งซื้อ</p>
   </div>
 
+  <section class="cart-panel">
 
+    <h3>🛒 รายการสินค้า</h3>
 
-  <!-- CART ITEMS -->
+    <div id="cart-items"></div>
 
-  <div id="cart-items"></div>
+    <div id="cart-summary" hidden>
 
+      <div class="summary">
+        <span>ยอดรวมทั้งหมด</span>
+        <strong id="total-price">0 บาท</strong>
+      </div>
 
+      <div class="checkout">
 
-  <!-- SUMMARY -->
+        <h3>ข้อมูลสำหรับจัดส่ง</h3>
 
-  <div
-    class="summary"
-    id="summary"
-  >
+        <form id="checkout-form">
 
-    <h2>
-      สรุปคำสั่งซื้อ
-    </h2>
+          <div class="form-grid">
 
+            <div class="field">
+              <label for="customer-name">ชื่อ-นามสกุล *</label>
 
-    <div class="summary-row">
+              <input
+                id="customer-name"
+                name="name"
+                type="text"
+                placeholder="กรอกชื่อ-นามสกุล"
+                required
+              >
+            </div>
 
-      <span>
-        จำนวนสินค้า
-      </span>
+            <div class="field">
+              <label for="customer-phone">เบอร์โทรศัพท์ *</label>
 
-      <span id="total-quantity">
-        0 ชิ้น
-      </span>
+              <input
+                id="customer-phone"
+                name="phone"
+                type="tel"
+                placeholder="กรอกเบอร์โทรศัพท์"
+                required
+              >
+            </div>
+
+            <div class="field full">
+              <label for="customer-address">ที่อยู่จัดส่ง *</label>
+
+              <textarea
+                id="customer-address"
+                name="address"
+                placeholder="บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์"
+                required
+              ></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="customer-note">หมายเหตุเพิ่มเติม</label>
+
+              <textarea
+                id="customer-note"
+                name="note"
+                placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)"
+              ></textarea>
+            </div>
+
+          </div>
+
+          <button type="submit" class="checkout-btn">
+            ยืนยันคำสั่งซื้อ →
+          </button>
+
+        </form>
+
+      </div>
 
     </div>
 
-
-    <div class="summary-row total">
-
-      <span>
-        ยอดรวม
-      </span>
-
-      <span>
-        <span id="total-price">
-          0
-        </span>
-        บาท
-      </span>
-
-    </div>
-
-
-    <a
-      href="checkout.html"
-      class="checkout-btn"
-    >
-      ดำเนินการสั่งซื้อ
-    </a>
-
-
-    <a
-      href="products.html"
-      class="continue-shopping"
-    >
-      ← เลือกซื้อสินค้าเพิ่มเติม
-    </a>
-
-  </div>
+  </section>
 
 </main>
 
-
-
-<!-- ================================
-     FOOTER
-================================ -->
+<!-- FOOTER -->
 
 <footer>
-  © 2026 CCS Crispy Chicken Skin
+  <strong>CCS CRISPY CHICKEN SKIN</strong>
+  <p>กรอบจริง อร่อย เคี้ยวเพลิน</p>
+  <p>© 2026 CCS Crispy Chicken Skin. All Rights Reserved.</p>
 </footer>
 
+<!-- LOAD CART.JS BEFORE CART PAGE SCRIPT -->
 
+<script src="cart.js"></script>
 
 <script>
 
-/* =================================
-   CART PAGE
-================================ */
+// ==================================
+// CART PAGE
+// ==================================
 
+const itemContainer = document.getElementById("cart-items");
+const summary = document.getElementById("cart-summary");
+const totalElement = document.getElementById("total-price");
 
-/* ===== GET CART ===== */
-
-function getCart(){
-
-  return JSON.parse(
-    localStorage.getItem("cart")
-  ) || [];
-
+// แปลงราคา
+function money(value) {
+  return value.toLocaleString("th-TH") + " บาท";
 }
 
-
-/* ===== SAVE CART ===== */
-
-function saveCart(cart){
-
-  localStorage.setItem(
-    "cart",
-    JSON.stringify(cart)
-  );
-
-}
-
-
-/* ===== UPDATE CART COUNT ===== */
-
-function updateCartCount(){
+// แสดงรายการสินค้า
+function renderCart() {
 
   const cart = getCart();
 
-  let count = 0;
+  itemContainer.replaceChildren();
 
-  cart.forEach(function(item){
+  // กรณีไม่มีสินค้า
+  if (cart.length === 0) {
 
-    count += Number(item.quantity) || 0;
+    summary.hidden = true;
 
-  });
+    const empty = document.createElement("div");
+    empty.className = "empty-cart";
 
+    const icon = document.createElement("div");
+    icon.className = "icon";
+    icon.textContent = "🛒";
 
-  const counter =
-    document.getElementById("cart-count");
+    const heading = document.createElement("h3");
+    heading.textContent = "ยังไม่มีสินค้าในตะกร้า";
 
+    const message = document.createElement("p");
+    message.textContent = "เลือกหนังไก่กรอบ CCS ที่คุณชื่นชอบได้เลย";
 
-  if(counter){
+    const link = document.createElement("a");
+    link.className = "shop-btn";
+    link.href = "products.html";
+    link.textContent = "เลือกซื้อสินค้า →";
 
-    counter.textContent = count;
+    empty.append(icon, heading, message, link);
 
-  }
-
-}
-
-
-/* ===== RENDER CART ===== */
-
-function renderCart(){
-
-  const cart = getCart();
-
-  const container =
-    document.getElementById("cart-items");
-
-  const empty =
-    document.getElementById("empty-cart");
-
-  const summary =
-    document.getElementById("summary");
-
-  const totalPrice =
-    document.getElementById("total-price");
-
-  const totalQuantity =
-    document.getElementById("total-quantity");
-
-
-  container.innerHTML = "";
-
-
-  /* ===== EMPTY ===== */
-
-  if(cart.length === 0){
-
-    empty.style.display = "block";
-
-    summary.style.display = "none";
+    itemContainer.appendChild(empty);
 
     updateCartCount();
 
     return;
-
   }
 
-
-  empty.style.display = "none";
-
-  summary.style.display = "block";
-
+  // มีสินค้า
+  summary.hidden = false;
 
   let total = 0;
 
-  let quantityTotal = 0;
+  cart.forEach(item => {
 
+    const product = PRODUCTS[item.id];
 
-  /* ===== ITEMS ===== */
+    if (!product) return;
 
-  cart.forEach(function(item,index){
+    const subtotal = product.price * item.quantity;
 
-    const quantity =
-      Number(item.quantity) || 1;
+    total += subtotal;
 
-    const price =
-      Number(item.price) || 0;
+    const row = document.createElement("div");
+    row.className = "cart-item";
 
-    const itemTotal =
-      price * quantity;
+    // ข้อมูลสินค้า
+    const info = document.createElement("div");
+    info.className = "item-info";
 
+    const image = document.createElement("img");
+    image.className = "item-image";
+    image.src = product.image;
+    image.alt = product.name;
 
-    total += itemTotal;
+    image.onerror = function() {
+      this.style.visibility = "hidden";
+    };
 
-    quantityTotal += quantity;
+    const details = document.createElement("div");
 
+    const name = document.createElement("div");
+    name.className = "item-name";
+    name.textContent = product.name;
 
-    const div =
-      document.createElement("div");
+    const price = document.createElement("div");
+    price.className = "item-price";
+    price.textContent = money(product.price) + " / ซอง";
 
+    details.append(name, price);
 
-    div.className = "cart-item";
+    info.append(image, details);
 
+    // ปุ่มเพิ่มลด
+    const quantity = document.createElement("div");
+    quantity.className = "quantity-control";
 
-    div.innerHTML = `
+    const minus = document.createElement("button");
+    minus.type = "button";
+    minus.textContent = "−";
+    minus.setAttribute("aria-label", "ลดจำนวน");
 
-      <div class="cart-item-image">
+    const count = document.createElement("span");
+    count.textContent = item.quantity;
 
-        <img
-          src="Images/หนังไก่.jpg"
-          alt="${item.name}"
-        >
+    const plus = document.createElement("button");
+    plus.type = "button";
+    plus.textContent = "+";
+    plus.setAttribute("aria-label", "เพิ่มจำนวน");
 
-      </div>
+    minus.addEventListener("click", function() {
+      changeQuantity(item.id, -1);
+    });
 
+    plus.addEventListener("click", function() {
+      changeQuantity(item.id, 1);
+    });
 
-      <div class="cart-item-info">
+    quantity.append(minus, count, plus);
 
-        <h3>
-          หนังไก่กรอบ ${item.name}
-        </h3>
+    // ราคารวมของสินค้านั้น
+    const subtotalText = document.createElement("div");
+    subtotalText.className = "item-subtotal";
+    subtotalText.textContent = money(subtotal);
 
-        <div class="item-price">
-          ${price} บาท / ชิ้น
-        </div>
+    // ปุ่มลบ
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-btn";
+    remove.textContent = "✕ ลบสินค้า";
 
-      </div>
+    remove.addEventListener("click", function() {
+      removeItem(item.id);
+    });
 
+    row.append(
+      info,
+      quantity,
+      subtotalText,
+      remove
+    );
 
-      <div class="quantity-box">
-
-        <button
-          onclick="changeQuantity(${index},-1)"
-        >
-          −
-        </button>
-
-        <span>
-          ${quantity}
-        </span>
-
-        <button
-          onclick="changeQuantity(${index},1)"
-        >
-          +
-        </button>
-
-      </div>
-
-
-      <div class="item-total">
-
-        ${itemTotal} บาท
-
-      </div>
-
-
-      <button
-        class="remove-btn"
-        onclick="removeItem(${index})"
-        title="ลบสินค้า"
-      >
-        🗑️
-      </button>
-
-    `;
-
-
-    container.appendChild(div);
+    itemContainer.appendChild(row);
 
   });
 
-
-  totalPrice.textContent =
-    total.toLocaleString();
-
-
-  totalQuantity.textContent =
-    quantityTotal + " ชิ้น";
-
+  totalElement.textContent = money(total);
 
   updateCartCount();
-
 }
 
+// เพิ่มหรือลดจำนวนสินค้า
+function changeQuantity(id, amount) {
 
-/* ===== CHANGE QUANTITY ===== */
+  const cart = getCart();
 
-function changeQuantity(index,change){
+  const item = cart.find(product => product.id === id);
 
-  let cart = getCart();
+  if (!item) return;
 
+  const newQuantity = item.quantity + amount;
 
-  if(!cart[index]){
+  if (newQuantity > 99) {
+    alert("จำนวนสูงสุดคือ 99 ซองต่อรสชาติ");
     return;
   }
 
+  if (newQuantity <= 0) {
 
-  cart[index].quantity =
-    Number(cart[index].quantity) + change;
+    const updated = cart.filter(product => product.id !== id);
 
+    saveCart(updated);
 
-  if(cart[index].quantity <= 0){
+  } else {
 
-    cart.splice(index,1);
+    item.quantity = newQuantity;
 
+    saveCart(cart);
   }
 
-
-  saveCart(cart);
-
   renderCart();
-
 }
 
+// ลบสินค้า
+function removeItem(id) {
 
-/* ===== REMOVE ITEM ===== */
+  const confirmDelete = confirm(
+    "ต้องการลบสินค้านี้ออกจากตะกร้าหรือไม่?"
+  );
 
-function removeItem(index){
+  if (!confirmDelete) return;
 
-  let cart = getCart();
+  const updated = getCart().filter(item => {
+    return item.id !== id;
+  });
 
-
-  cart.splice(index,1);
-
-
-  saveCart(cart);
+  saveCart(updated);
 
   renderCart();
-
 }
 
+// ตรวจสอบปุ่มยืนยันคำสั่งซื้อ
 
-/* ===== INITIALIZE ===== */
 
-document.addEventListener(
-  "DOMContentLoaded",
-  function(){
+document
+  .getElementById("checkout-form")
+  .addEventListener("submit", async function(event) {
 
-    renderCart();
+    event.preventDefault();
 
-  }
-);
+    const cart = getCart();
+
+    if (cart.length === 0) {
+      alert("ไม่มีสินค้าในตะกร้า");
+      return;
+    }
+
+    const customer = {
+      name: this.elements.name.value.trim(),
+      phone: this.elements.phone.value.trim(),
+      address: this.elements.address.value.trim(),
+      note: this.elements.note.value.trim()
+    };
+
+    if (!customer.name || !customer.phone || !customer.address) {
+      alert("กรุณากรอกข้อมูลให้ครบถ้วน");
+      return;
+    }
+
+    const submitButton = this.querySelector(
+      'button[type="submit"]'
+    );
+
+    submitButton.disabled = true;
+    submitButton.textContent = "กำลังส่งคำสั่งซื้อ...";
+
+    try {
+      const response = await fetch("/api/order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          customer: customer,
+          items: cart
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message || "ไม่สามารถส่งคำสั่งซื้อได้"
+        );
+      }
+
+      // ล้างตะกร้าเมื่อส่งสำเร็จเท่านั้น
+      saveCart([]);
+      renderCart();
+      this.reset();
+
+      alert(
+        "สั่งซื้อสำเร็จ! ร้านได้รับคำสั่งซื้อของคุณแล้ว"
+      );
+
+    } catch (error) {
+      console.error(error);
+
+      alert(
+        "ส่งคำสั่งซื้อไม่สำเร็จ: " + error.message
+      );
+
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "ยืนยันคำสั่งซื้อ →";
+    }
+
+  });
+
+// แสดงสินค้าเมื่อเปิดหน้า Cart
+renderCart();
 
 </script>
-
 
 </body>
 </html>

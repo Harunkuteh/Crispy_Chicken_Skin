@@ -1,96 +1,132 @@
 
 /* =================================
-   CCS CART
+   CCS CRISPY CHICKEN SKIN
+   SHOPPING CART SYSTEM
 ================================= */
 
+// ข้อมูลสินค้า
+const PRODUCTS = {
+  original: {
+    name: "Original",
+    price: 50,
+    image: "Images/original.png"
+  },
+
+  bbq: {
+    name: "BBQ",
+    price: 55,
+    image: "Images/bbq.png"
+  },
+
+  spicy: {
+    name: "Spicy",
+    price: 55,
+    image: "Images/spicy.png"
+  }
+};
+
+// ชื่อพื้นที่จัดเก็บตะกร้า
+const CART_KEY = "ccs_cart";
+
+// อ่านข้อมูลตะกร้า
 function getCart() {
-    return JSON.parse(localStorage.getItem("cart")) || [];
-}
-
-
-/* ===== นับจำนวนสินค้า ===== */
-function getCartCount() {
-
-    const cart = getCart();
-
-    return cart.reduce(function(total, item) {
-        return total + Number(item.quantity || 0);
-    }, 0);
-
-}
-
-
-/* ===== อัปเดตเลขตะกร้า ===== */
-function updateCartCount() {
-
-    const count = getCartCount();
-
-    const counters = document.querySelectorAll("#cart-count");
-
-    counters.forEach(function(counter) {
-        counter.textContent = count;
-    });
-
-}
-
-
-/* ===== เพิ่มสินค้า ===== */
-function addCart(name, price, button) {
-
-    const card = button.closest(".card");
-
-    const input = card.querySelector(".qty");
-
-    let quantity = Number(input.value);
-
-    if (!quantity || quantity < 1) {
-        quantity = 1;
-    }
-
-
-    let cart = getCart();
-
-
-    /* เช็กว่ามีสินค้านี้อยู่แล้วหรือไม่ */
-    const product = cart.find(function(item) {
-        return item.name === name;
-    });
-
-
-    if (product) {
-
-        product.quantity =
-            Number(product.quantity) + quantity;
-
-    } else {
-
-        cart.push({
-            name: name,
-            price: Number(price),
-            quantity: quantity
-        });
-
-    }
-
-
-    /* บันทึกตะกร้า */
-    localStorage.setItem(
-        "cart",
-        JSON.stringify(cart)
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(CART_KEY) || "[]"
     );
 
+    if (!Array.isArray(saved)) return [];
 
-    /* อัปเดตเลขตะกร้าทันที */
-    updateCartCount();
+    return saved.filter(item => {
+      return (
+        item &&
+        PRODUCTS[item.id] &&
+        Number.isInteger(item.quantity) &&
+        item.quantity > 0 &&
+        item.quantity <= 99
+      );
+    });
 
-
-    alert("เพิ่มสินค้า " + quantity + " ชิ้นแล้ว");
+  } catch (error) {
+    console.error("Cannot read cart:", error);
+    return [];
+  }
 }
 
+// บันทึกข้อมูลตะกร้า
+function saveCart(cart) {
+  localStorage.setItem(
+    CART_KEY,
+    JSON.stringify(cart)
+  );
 
-/* ===== เมื่อเปิดหน้า ===== */
-document.addEventListener("DOMContentLoaded", function() {
+  updateCartCount();
+}
 
+// คำนวณจำนวนสินค้าทั้งหมด
+function getCartCount() {
+  return getCart().reduce((total, item) => {
+    return total + item.quantity;
+  }, 0);
+}
+
+// อัปเดตตัวเลขบนไอคอนตะกร้า
+function updateCartCount() {
+  const total = getCartCount();
+
+  document.querySelectorAll("#cart-count").forEach(element => {
+    element.textContent = total;
+  });
+}
+
+// เพิ่มสินค้าลงตะกร้า
+function addCart(id, quantity = 1) {
+  const amount = Number(quantity);
+
+  if (!PRODUCTS[id]) {
+    alert("ไม่พบสินค้าที่เลือก");
+    return;
+  }
+
+  if (
+    !Number.isInteger(amount) ||
+    amount < 1 ||
+    amount > 99
+  ) {
+    alert("กรุณาเลือกจำนวนสินค้าระหว่าง 1-99 ซอง");
+    return;
+  }
+
+  const cart = getCart();
+
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    if (existing.quantity + amount > 99) {
+      alert("สินค้าแต่ละรสชาติใส่ตะกร้าได้สูงสุด 99 ซอง");
+      return;
+    }
+
+    existing.quantity += amount;
+
+  } else {
+    cart.push({
+      id: id,
+      quantity: amount
+    });
+  }
+
+  saveCart(cart);
+
+  alert("เพิ่มสินค้าลงตะกร้าเรียบร้อยแล้ว!");
+}
+
+// ทำให้ตัวเลขตะกร้าอัปเดตเมื่อเปิดหน้าเว็บ
+document.addEventListener("DOMContentLoaded", updateCartCount);
+
+// อัปเดตเมื่อเปลี่ยนแท็บหรือหน้าต่าง
+window.addEventListener("storage", function(event) {
+  if (event.key === CART_KEY) {
     updateCartCount();
-
+  }
 });

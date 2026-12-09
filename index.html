@@ -288,6 +288,32 @@ footer {
   font-size: 12px;
 }
 
+
+.hero-image {
+  width: 100%;
+  max-width: 100%;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #111;
+  border: 1px solid rgba(255,185,0,.3);
+  box-shadow: 0 15px 45px rgba(255,185,0,.12);
+}
+
+.hero-image video {
+  display: block;
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+@media(max-width:600px) {
+  .hero-image video {
+    height: 300px;
+  }
+}
+
 /* ANIMATIONS */
 @keyframes slideUp {
   from {
@@ -393,9 +419,7 @@ footer {
     CCS <span>Crispy Chicken Skin</span>
   </a>
 
-  <a href="home.html" class="nav-link">
-    เข้าสู่ร้านค้า →
-  </a>
+ 
 </nav>
 
 <!-- HERO -->
@@ -409,7 +433,7 @@ footer {
       </div>
 
       <h1>
-        กรอบจริง
+        หนังไก่
         <span>เขย่าโลก!</span>
       </h1>
 
@@ -453,13 +477,22 @@ footer {
 
     </div>
 
-    <!-- PRODUCT IMAGE -->
-    <div class="hero-image">
-      <img
-        src="Images/product.png"
-        alt="CCS Crispy Chicken Skin หนังไก่กรอบ"
-      >
-    </div>
+    
+<!-- PRODUCT VIDEO -->
+<div class="hero-image">
+  <video
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster="Images/product.png"
+  >
+    <source src="Images/Vedio.mp4" type="video/mp4">
+    เบราว์เซอร์ของคุณไม่รองรับวิดีโอ
+  </video>
+</div>
+
 
   </div>
 </section>
