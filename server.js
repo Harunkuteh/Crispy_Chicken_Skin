@@ -7,25 +7,75 @@ const path = require("path");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-if (!process.env.TELEGRAM_BOT_TOKEN ||
-    !process.env.TELEGRAM_CHAT_ID) {
+// ==================================
+// CHECK ENVIRONMENT
+// ==================================
+
+if (
+  !process.env.TELEGRAM_BOT_TOKEN ||
+  !process.env.TELEGRAM_CHAT_ID
+) {
   console.error("กรุณาตรวจสอบไฟล์ .env");
   process.exit(1);
 }
 
+// Node.js 18 ขึ้นไปรองรับ fetch ในตัว
+if (typeof fetch !== "function") {
+  console.error("กรุณาใช้ Node.js เวอร์ชัน 18 ขึ้นไป");
+  process.exit(1);
+}
+
+// ==================================
+// MIDDLEWARE
+// ==================================
+
 app.use(express.json({ limit: "20kb" }));
+
 app.use(express.static(__dirname));
 
+// ==================================
+// PRODUCT DATA
+// ==================================
+
 const PRODUCTS = {
-  original: { name: "Original", price: 50 },
-  bbq: { name: "BBQ", price: 55 },
-  spicy: { name: "Spicy", price: 55 }
+  original: {
+    name: "Original",
+    price: 50
+  },
+
+  bbq: {
+    name: "BBQ",
+    price: 55
+  },
+
+  spicy: {
+    name: "Spicy",
+    price: 55
+  }
 };
 
+// ==================================
+// HEALTH CHECK
+// ==================================
+
+app.get("/api/health", (req, res) => {
+  res.json({
+    success: true,
+    message: "CCS API is working"
+  });
+});
+
+// ==================================
+// ORDER API
+// ==================================
+
 app.post("/api/order", async (req, res) => {
+
   try {
+
     const { customer, items } = req.body || {};
 
+    // ตรวจสอบข้อมูลลูกค้า
     if (
       !customer ||
       typeof customer.name !== "string" ||
@@ -41,18 +91,25 @@ app.post("/api/order", async (req, res) => {
     const name = customer.name.trim();
     const phone = customer.phone.trim();
     const address = customer.address.trim();
-    const note = typeof customer.note === "string"
-      ? customer.note.trim()
-      : "";
+
+    const note =
+      typeof customer.note === "string"
+        ? customer.note.trim()
+        : "";
 
     if (!name || !phone || !address) {
       return res.status(400).json({
         success: false,
-        message: "กรุณากรอกข้อมูลให้ครบ"
+        message: "กรุณากรอกข้อมูลให้ครบถ้วน"
       });
     }
 
-    if (!Array.isArray(items) || items.length < 1 || items.length > 3) {
+    // ตรวจสอบรายการสินค้า
+    if (
+      !Array.isArray(items) ||
+      items.length < 1 ||
+      items.length > 3
+    ) {
       return res.status(400).json({
         success: false,
         message: "รายการสินค้าไม่ถูกต้อง"
@@ -63,7 +120,16 @@ app.post("/api/order", async (req, res) => {
     const lines = [];
     const seen = new Set();
 
+    // คำนวณราคาจากข้อมูลสินค้าฝั่ง Server
     for (const item of items) {
+
+      if (!item || typeof item !== "object") {
+        return res.status(400).json({
+          success: false,
+          message: "ข้อมูลสินค้าไม่ถูกต้อง"
+        });
+      }
+
       const product = PRODUCTS[item.id];
 
       if (
@@ -81,13 +147,19 @@ app.post("/api/order", async (req, res) => {
 
       seen.add(item.id);
 
-      const subtotal = product.price * item.quantity;
+      const subtotal =
+        product.price * item.quantity;
+
       total += subtotal;
 
       lines.push(
         `${product.name} x ${item.quantity} = ${subtotal} บาท`
       );
     }
+
+    // ==================================
+    // CREATE TELEGRAM MESSAGE
+    // ==================================
 
     const message = [
       "🛒 คำสั่งซื้อใหม่ CCS",
@@ -104,13 +176,19 @@ app.post("/api/order", async (req, res) => {
       "------------------------"
     ].join("\n");
 
+    // ==================================
+    // SEND TO TELEGRAM
+    // ==================================
+
     const telegramResponse = await fetch(
       `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`,
       {
         method: "POST",
+
         headers: {
           "Content-Type": "application/json"
         },
+
         body: JSON.stringify({
           chat_id: process.env.TELEGRAM_CHAT_ID,
           text: message
@@ -120,8 +198,16 @@ app.post("/api/order", async (req, res) => {
 
     const result = await telegramResponse.json();
 
-    if (!telegramResponse.ok || !result.ok) {
-      console.error("Telegram error:", result);
+    // ตรวจสอบผลจาก Telegram
+    if (
+      !telegramResponse.ok ||
+      !result.ok
+    ) {
+
+      console.error(
+        "Telegram Error:",
+        result
+      );
 
       return res.status(502).json({
         success: false,
@@ -129,27 +215,72 @@ app.post("/api/order", async (req, res) => {
       });
     }
 
-    res.json({
+    // ==================================
+    // ORDER SUCCESS
+    // ==================================
+
+    console.log(
+      `New CCS order received: ${name} | ${total} บาท`
+    );
+
+    return res.status(200).json({
       success: true,
       message: "ส่งคำสั่งซื้อเรียบร้อยแล้ว"
     });
 
   } catch (error) {
-    console.error(error);
 
-    res.status(500).json({
+    console.error(
+      "Order System Error:",
+      error
+    );
+
+    return res.status(500).json({
       success: false,
-      message: "เกิดข้อผิดพลาดในระบบ"
+      message: "เกิดข้อผิดพลาดในระบบ กรุณาลองใหม่"
+    });
+
+  }
+
+});
+
+// ==================================
+// ERROR HANDLING
+// ==================================
+
+app.use((err, req, res, next) => {
+
+  console.error("Server Error:", err);
+
+  if (err instanceof SyntaxError && err.status === 400) {
+    return res.status(400).json({
+      success: false,
+      message: "รูปแบบ JSON ไม่ถูกต้อง"
     });
   }
+
+  res.status(500).json({
+    success: false,
+    message: "เกิดข้อผิดพลาดในเซิร์ฟเวอร์"
+  });
+
 });
 
+// ==================================
+// START SERVER
+// ==================================
+
 app.listen(PORT, () => {
-  console.log(`CCS Server running at http://localhost:${PORT}`);
-  app.get("/api/health", (req, res) => {
-  res.json({
-    success: true,
-    message: "CCS API is working"
-  });
-});
+
+  console.log("--------------------------------");
+  console.log("CCS CRISPY CHICKEN SKIN");
+  console.log("--------------------------------");
+  console.log(
+    `Server running at http://localhost:${PORT}`
+  );
+  console.log(
+    `Health Check: http://localhost:${PORT}/api/health`
+  );
+  console.log("--------------------------------");
+
 });
