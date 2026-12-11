@@ -215,7 +215,7 @@ nav a.active {
 }
 
 .item-image {
-  width: 85px;
+  width: 120px;
   height: 85px;
   object-fit: cover;
   background: #222;
@@ -425,23 +425,41 @@ nav a.active {
   transform: translateY(-3px);
 }
 
-/* FOOTER */
-
-footer {
-  padding: 35px 20px;
-  text-align: center;
-  background: #000;
-  border-top: 1px solid #222;
+/* BOTTOM STRIP */
+.bottom-strip {
+  background: #111;
+  border-top: 1px solid #292929;
+  border-bottom: 1px solid #292929;
+  padding: 23px 7%;
+  display: flex;
+  justify-content: center;
+  gap: 65px;
+  flex-wrap: wrap;
 }
 
-footer strong {
+.bottom-strip p {
+  color: #aaa;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.bottom-strip strong {
   color: var(--gold);
 }
 
-footer p {
-  color: #777;
-  font-size: 13px;
-  margin-top: 9px;
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  color: #666;
+  font-size: 12px;
+}
+
+@media(max-width: 850px) {
+  .item-image {
+    width: 130px;
+    height: 90px;
+  }
 }
 
 /* RESPONSIVE */
@@ -511,7 +529,7 @@ footer p {
   }
 
   .item-image {
-    width: 65px;
+    width: 90px;
     height: 65px;
   }
 
@@ -683,10 +701,16 @@ footer p {
 
 <!-- FOOTER -->
 
+<!-- BOTTOM STRIP -->
+<section class="bottom-strip">
+  <p><strong>CCS</strong> CRISPY CHICKEN SKIN</p>
+  <p>กรอบ อร่อย เคี้ยวเพลิน</p>
+  <p>© 2026 CCS</p>
+</section>
+
+
 <footer>
-  <strong>CCS CRISPY CHICKEN SKIN</strong>
-  <p>กรอบจริง อร่อย เคี้ยวเพลิน</p>
-  <p>© 2026 CCS Crispy Chicken Skin. All Rights Reserved.</p>
+  © 2026 CCS Crispy Chicken Skin. All Rights Reserved.
 </footer>
 
 <!-- LOAD CART.JS BEFORE CART PAGE SCRIPT -->

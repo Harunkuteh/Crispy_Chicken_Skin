@@ -357,23 +357,34 @@ nav a.active {
   background: var(--gold-light);
   transform: translateY(-4px);
 }
-
-/* FOOTER */
-footer {
-  padding: 35px 20px;
-  text-align: center;
-  background: #000;
-  border-top: 1px solid #222;
+/* BOTTOM STRIP */
+.bottom-strip {
+  background: #111;
+  border-top: 1px solid #292929;
+  border-bottom: 1px solid #292929;
+  padding: 23px 7%;
+  display: flex;
+  justify-content: center;
+  gap: 65px;
+  flex-wrap: wrap;
 }
 
-footer strong {
+.bottom-strip p {
+  color: #aaa;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.bottom-strip strong {
   color: var(--gold);
 }
 
-footer p {
-  color: #777;
-  font-size: 13px;
-  margin-top: 9px;
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  color: #666;
+  font-size: 12px;
 }
 
 /* ANIMATION */
@@ -519,7 +530,7 @@ footer p {
 
     <div class="product-card">
       <div class="product-image">
-        <img src="Images/bbq.png" alt="CCS BBQ">
+        <img src="Images/BBQ.png" alt="CCS BBQ">
       </div>
 
       <div class="product-info">
@@ -568,16 +579,18 @@ footer p {
   </div>
 </section>
 
-<section class="promo">
-  <h2>อยากกินของกรอบ <span>ต้อง CCS!</span></h2>
-  <p>เลือกความอร่อยที่ใช่ แล้วเพิ่มสินค้าลงตะกร้าได้เลย</p>
-  <a href="cart.html" class="shop-btn">ดูตะกร้าสินค้า →</a>
+
+
+<!-- BOTTOM STRIP -->
+<section class="bottom-strip">
+  <p><strong>CCS</strong> CRISPY CHICKEN SKIN</p>
+  <p>กรอบ อร่อย เคี้ยวเพลิน</p>
+  <p>© 2026 CCS</p>
 </section>
 
+
 <footer>
-  <strong>CCS CRISPY CHICKEN SKIN</strong>
-  <p>กรอบจริง อร่อย เคี้ยวเพลิน</p>
-  <p>© 2026 CCS Crispy Chicken Skin. All Rights Reserved.</p>
+  © 2026 CCS Crispy Chicken Skin. All Rights Reserved.
 </footer>
 
 </body>

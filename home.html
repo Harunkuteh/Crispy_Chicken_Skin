@@ -372,23 +372,36 @@ nav a.active {
   color: #111;
 }
 
-/* FOOTER */
-footer {
-  padding: 35px 20px;
-  text-align: center;
-  background: #000;
-  border-top: 1px solid #222;
+/* BOTTOM STRIP */
+.bottom-strip {
+  background: #111;
+  border-top: 1px solid #292929;
+  border-bottom: 1px solid #292929;
+  padding: 23px 7%;
+  display: flex;
+  justify-content: center;
+  gap: 65px;
+  flex-wrap: wrap;
 }
 
-footer strong {
+.bottom-strip p {
+  color: #aaa;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.bottom-strip strong {
   color: var(--gold);
 }
 
-footer p {
-  color: #777;
-  font-size: 13px;
-  margin-top: 9px;
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  color: #666;
+  font-size: 12px;
 }
+
 
 /* ANIMATION */
 @keyframes slideUp {
@@ -445,6 +458,7 @@ footer p {
   .feature-grid {
     grid-template-columns: 1fr 1fr;
   }
+  
 }
 
 @media(max-width: 600px) {
@@ -504,6 +518,7 @@ footer p {
   .promo h2 {
     font-size: 27px;
   }
+  
 }
 </style>
 </head>
@@ -565,50 +580,11 @@ footer p {
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="features">
 
-  <div class="section-heading">
-    <small>WHY CCS?</small>
-    <h2>ความอร่อยในแบบของเรา</h2>
-    <p>สัมผัสความเพลิดเพลินในทุกคำ</p>
-  </div>
-
-  <div class="feature-grid">
-
-    <div class="feature">
-      <div class="feature-icon">🍗</div>
-      <h3>กรอบเต็มคำ</h3>
-      <p>
-        หนังไก่กรอบ เนื้อสัมผัสเพลิดเพลิน
-        อร่อยได้ทุกช่วงเวลา
-      </p>
-    </div>
-
-    <div class="feature">
-      <div class="feature-icon">⭐</div>
-      <h3>สูตรเฉพาะ CCS</h3>
-      <p>
-        พัฒนารสชาติและสูตรเฉพาะ
-        ให้มีเอกลักษณ์ในแบบของเรา
-      </p>
-    </div>
-
-    <div class="feature">
-      <div class="feature-icon">❤️</div>
-      <h3>ใส่ใจทุกขั้นตอน</h3>
-      <p>
-        ใส่ใจในการคัดสรรวัตถุดิบ
-        และการทำในทุกขั้นตอน
-      </p>
-    </div>
-
-  </div>
-</section>
 
 <!-- PROMO -->
 <section class="promo">
-  <h2>อยากกินของกรอบ <span>ต้อง CCS!</span></h2>
+  <h2>อยากกินของกรอบอร่อย <span>ต้อง CCS!</span></h2>
   <p>
     เติมความอร่อยให้วันธรรมดา
     ด้วยหนังไก่กรอบ CCS
@@ -624,7 +600,7 @@ footer p {
 <section class="about-preview">
   <h2>เรื่องราวของ CCS</h2>
   <p>
-    Crispy Chicken Skin (CCS)
+    CCS Crispy Chicken Skin
     เกิดจากความหลงใหลในหนังไก่กรอบ
     และความตั้งใจที่จะสร้างขนมที่มีรสชาติ
     และเอกลักษณ์ในแบบของตัวเอง
@@ -635,12 +611,18 @@ footer p {
   </a>
 </section>
 
-<!-- FOOTER -->
+<!-- BOTTOM STRIP -->
+<section class="bottom-strip">
+  <p><strong>CCS</strong> CRISPY CHICKEN SKIN</p>
+  <p>กรอบ อร่อย เคี้ยวเพลิน</p>
+  <p>© 2026 CCS</p>
+</section>
+
+
 <footer>
-  <strong>CCS CRISPY CHICKEN SKIN</strong>
-  <p>กรอบจริง อร่อย เคี้ยวเพลิน</p>
-  <p>© 2026 CCS Crispy Chicken Skin. All Rights Reserved.</p>
+  © 2026 CCS Crispy Chicken Skin. All Rights Reserved.
 </footer>
+
 
 </body>
 </html>

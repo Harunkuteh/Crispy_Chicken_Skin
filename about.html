@@ -113,64 +113,67 @@ nav a.active {
   font-weight: 700;
 }
 
-/* ABOUT HERO */
-.about-hero {
-  min-height: 350px;
-  padding: 85px 20px;
+/* HERO */
+.hero {
+  min-height: 330px;
+  padding: 70px 7%;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   text-align: center;
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at center, #382707 0%, transparent 65%),
+    radial-gradient(ellipse at 50% 50%, #382707 0%, transparent 55%),
     linear-gradient(120deg, #080808, #17120a);
 }
 
-.about-hero::before {
+.hero::before {
   content: "";
   position: absolute;
   width: 400px;
   height: 400px;
   background: var(--gold);
-  opacity: .1;
-  filter: blur(130px);
+  filter: blur(180px);
+  opacity: .10;
+  left: 35%;
+  top: 0;
   border-radius: 50%;
 }
 
-.hero-label {
+.hero-content {
   position: relative;
+  z-index: 2;
+}
+
+.tag {
   display: inline-block;
+  padding: 9px 17px;
   color: var(--gold-light);
-  border: 1px solid rgba(255,185,0,.4);
-  background: rgba(255,185,0,.08);
-  padding: 9px 20px;
+  background: rgba(255,185,0,.09);
+  border: 1px solid rgba(255,185,0,.35);
   border-radius: 30px;
   font-size: 12px;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   margin-bottom: 20px;
 }
 
-.about-hero h1 {
-  position: relative;
-  font-size: clamp(38px, 5vw, 58px);
+.hero h1 {
+  font-size: clamp(40px, 5vw, 60px);
   font-weight: 900;
-  margin-bottom: 15px;
 }
 
-.about-hero h1 span {
+.hero h1 span {
   color: var(--gold);
 }
 
-.about-hero p {
-  position: relative;
-  max-width: 650px;
+.hero p {
   color: #bbb;
-  font-size: 16px;
   line-height: 1.9;
+  font-size: 15px;
+  margin-top: 15px;
 }
+
 
 /* MAIN CONTENT */
 .about-content {
@@ -359,24 +362,35 @@ nav a.active {
   font-size: 14px;
 }
 
-/* FOOTER */
-footer {
-  padding: 35px 20px;
-  text-align: center;
-  background: #000;
-  border-top: 1px solid #252525;
+.bottom-strip {
+  background: #111;
+  border-top: 1px solid #292929;
+  border-bottom: 1px solid #292929;
+  padding: 23px 7%;
+  display: flex;
+  justify-content: center;
+  gap: 65px;
+  flex-wrap: wrap;
 }
 
-footer strong {
-  color: var(--gold);
+.bottom-strip p {
+  color: #aaa;
+  font-size: 13px;
   letter-spacing: 1px;
 }
 
-footer p {
-  color: #777;
-  font-size: 13px;
-  margin-top: 10px;
+.bottom-strip strong {
+  color: var(--gold);
 }
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  color: #666;
+  font-size: 12px;
+}
+
 
 /* RESPONSIVE */
 @media(max-width: 850px) {
@@ -489,17 +503,17 @@ footer p {
 </header>
 
 <!-- ABOUT HERO -->
-<section class="about-hero">
-  <div class="hero-label">OUR STORY • OUR PASSION</div>
 
-  <h1>ABOUT <span>CCS</span></h1>
 
-  <p>
-    เรื่องราวของ CCS Crispy Chicken Skin
-    กับความตั้งใจในการสร้างหนังไก่กรอบ
-    ที่มีรสชาติและเอกลักษณ์ในแบบของเรา
-  </p>
+<section class="hero">
+  <div class="hero-content">
+    <div class="tag">✦ OUR STORY • OUR PASSION</div>
+    <h1>ABOUT <span>CCS</span></h1>
+    <p>เรื่องราวของ CCS Crispy Chicken Skin
+    หนังไก่กรอบที่มีรสชาติและเอกลักษณ์ในแบบของเรา</p>
+  </div>
 </section>
+
 
 <!-- ABOUT CONTENT -->
 <main class="about-content">
@@ -552,47 +566,7 @@ footer p {
 
   </section>
 
-  <!-- MISSION -->
-  <section class="mission">
-
-    <div class="section-heading">
-      <small>OUR VALUES</small>
-      <h2>สิ่งที่เราให้ความสำคัญ</h2>
-      <p>ความตั้งใจที่อยู่เบื้องหลังความอร่อยของ CCS</p>
-    </div>
-
-    <div class="mission-grid">
-
-      <article class="mission-card">
-        <div class="mission-icon">🍗</div>
-        <h3>คุณภาพ</h3>
-        <p>
-          ใส่ใจในการเลือกวัตถุดิบ
-          และกระบวนการผลิต
-          เพื่อให้ได้สินค้าที่มีคุณภาพ
-        </p>
-      </article>
-
-      <article class="mission-card">
-        <div class="mission-icon">⭐</div>
-        <h3>รสชาติ</h3>
-        <p>
-          พัฒนาสูตรอย่างต่อเนื่อง
-          เพื่อให้หนังไก่กรอบ
-          มีรสชาติอร่อยและเป็นเอกลักษณ์
-        </p>
-      </article>
-
-      <article class="mission-card">
-        <div class="mission-icon">❤️</div>
-        <h3>ความใส่ใจ</h3>
-        <p>
-          เราใส่ใจในทุกขั้นตอน
-          เพราะอยากให้ลูกค้าได้รับ
-          ประสบการณ์ที่ดีที่สุด
-        </p>
-      </article>
-
+  
     </div>
   </section>
 
@@ -610,12 +584,18 @@ footer p {
 
 </main>
 
-<!-- FOOTER -->
+<!-- BOTTOM STRIP -->
+<section class="bottom-strip">
+  <p><strong>CCS</strong> CRISPY CHICKEN SKIN</p>
+  <p>กรอบ อร่อย เคี้ยวเพลิน</p>
+  <p>© 2026 CCS</p>
+</section>
+
+
 <footer>
-  <strong>CCS CRISPY CHICKEN SKIN</strong>
-  <p>กรอบจริง อร่อย เคี้ยวเพลิน</p>
-  <p>© 2026 CCS Crispy Chicken Skin. All Rights Reserved.</p>
+  © 2026 CCS Crispy Chicken Skin. All Rights Reserved.
 </footer>
+
 
 </body>
 </html>

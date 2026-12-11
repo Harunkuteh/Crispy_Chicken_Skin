@@ -232,6 +232,7 @@ body {
   border-radius: 18px;
 }
 
+
 /* FEATURES */
 .features {
   display: flex;
@@ -246,17 +247,23 @@ body {
   gap: 9px;
   color: #ddd;
   font-size: 13px;
+  text-decoration: none;
+  transition: .3s;
+  cursor: pointer;
 }
 
-.feature-icon {
+.feature:hover {
+  color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.feature img {
   width: 31px;
   height: 31px;
+  object-fit: contain;
   border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--gold);
-  background: rgba(255,185,0,.13);
 }
+
 
 /* BOTTOM STRIP */
 .bottom-strip {
@@ -307,6 +314,58 @@ footer {
   object-fit: cover;
   border-radius: 20px;
 }
+
+.popup {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background: rgba(0,0,0,.8);
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-box {
+  background: #151515;
+  border: 1px solid #ffb900;
+  border-radius: 15px;
+  transform: translateX(-60px);
+  padding: 35px;
+  width: 90%;
+  max-width: 350px;
+  text-align: center;
+  position: relative;
+}
+
+.popup-box h2 {
+  color: #ffb900;
+  margin-bottom: 15px;
+}
+
+.popup-box p {
+  color: white;
+  margin-bottom: 20px;
+}
+
+.popup-box button {
+  background: #ffb900;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.close {
+  position: absolute;
+  right: 15px;
+  top: 8px;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;
+}
+
+
 
 @media(max-width:600px) {
   .hero-image video {
@@ -403,9 +462,17 @@ footer {
     gap: 12px;
   }
 
+  @media(max-width: 850px) {
   .features {
-    gap: 13px;
+    justify-content: flex-start;
   }
+}
+
+/* ขยับ Popup ไปทางซ้ายเล็กน้อย */
+.popup-box {
+  transform: translateX(0px);
+}
+
 }
 </style>
 </head>
@@ -458,22 +525,38 @@ footer {
         </a>
       </div>
 
-      <div class="features">
-        <div class="feature">
-          <span class="feature-icon">✓</span>
-          กรอบอร่อย
-        </div>
 
-        <div class="feature">
-          <span class="feature-icon">★</span>
-          สูตรเฉพาะ CCS
-        </div>
 
-        <div class="feature">
-          <span class="feature-icon">♥</span>
-          อร่อยเพลินทุกคำ
-        </div>
-      </div>
+<div class="features">
+
+  <a class="feature" href="#" onclick="showContact('TikTok'); return false;">
+    <img src="Images/tiktok.png" alt="TikTok">
+    TikTok
+  </a>
+
+  <a class="feature" href="#" onclick="showContact('Facebook'); return false;">
+    <img src="Images/facebook.png" alt="Facebook">
+    Facebook
+  </a>
+
+  <a class="feature" href="#" onclick="showContact('Phone'); return false;">
+    <img src="Images/phone.png" alt="Phone">
+    เบอร์โทร
+  </a>
+
+</div>
+
+<!-- POPUP -->
+<div id="contactPopup" class="popup">
+  <div class="popup-box">
+    <span class="close" onclick="closeContact()">×</span>
+    <h2 id="contactTitle"></h2>
+    <p id="contactInfo"></p>
+    <button onclick="copyContact()">คัดลอกข้อมูล</button>
+  </div>
+</div>
+
+
 
     </div>
 
@@ -492,17 +575,50 @@ footer {
     เบราว์เซอร์ของคุณไม่รองรับวิดีโอ
   </video>
 </div>
-
-
   </div>
+
+
 </section>
+<!-- JavaScript วางตรงนี้ -->
+<script>
+
+const contacts = {
+  TikTok: "CCS Crispy Chiken Skin",
+  Facebook: "หนังไก่กรอบ เขย่าโลก",
+  Phone: "088-771-1097"
+};
+
+let currentContact = "";
+
+function showContact(type) {
+  currentContact = contacts[type];
+
+  document.getElementById("contactTitle").textContent = type;
+  document.getElementById("contactInfo").textContent = currentContact;
+  document.getElementById("contactPopup").style.display = "flex";
+}
+
+function closeContact() {
+  document.getElementById("contactPopup").style.display = "none";
+}
+
+function copyContact() {
+  navigator.clipboard.writeText(currentContact)
+    .then(() => alert("คัดลอกข้อมูลเรียบร้อยแล้ว"));
+}
+</script>
+
+
+
+
 
 <!-- BOTTOM STRIP -->
 <section class="bottom-strip">
   <p><strong>CCS</strong> CRISPY CHICKEN SKIN</p>
-  <p>กรอบจริง อร่อย เคี้ยวเพลิน</p>
+  <p>กรอบ อร่อย เคี้ยวเพลิน</p>
   <p>© 2026 CCS</p>
 </section>
+
 
 <footer>
   © 2026 CCS Crispy Chicken Skin. All Rights Reserved.
